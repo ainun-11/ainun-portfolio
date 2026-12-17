@@ -60,7 +60,6 @@ export const personal = {
     orcid: "https://orcid.org/0009-0002-2614-6377",
     scholar: "",
     email: "atikaainun11@gmail.com",
-    studioEmail: "glosper.dev@gmail.com",
     cv: "",
   },
   // Copy original, unmodified artwork into public/images and set these paths.
@@ -199,6 +198,13 @@ export const bookshelf: [Book, Book, Book] = [
     author: "Samantha Shannon",
   },
   { slot: "Next read", title: "Nocticadia", author: "Keri Lake" },
+];
+
+export const favoriteBooks = [
+  { title: "Oranges Are Not the Only Fruit", author: "Jeanette Winterson" },
+  { title: "Flowers for Algernon", author: "Daniel Keyes" },
+  { title: "Satkahon", author: "Samaresh Majumdar" },
+  { title: "Alchemised", author: "SenLinYu" },
 ];
 
 // Manually selected: changes only when the owner edits quote.json.

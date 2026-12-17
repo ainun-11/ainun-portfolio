@@ -21,14 +21,9 @@ export function ContactSection() {
           For research, design, and development enquiries.
         </p>
         <div className="contact-emails">
-          {[personal.profiles.email, personal.profiles.studioEmail].filter(Boolean).map((email, index) => (
-            <div key={email}>
-              {index > 0 && <span className="contact-email-divider">or</span>}
-              <a className="contact-email" href={`mailto:${email}`}>
-                {email}<ArrowUpRight size={20} />
-              </a>
-            </div>
-          ))}
+          <a className="contact-email" href={`mailto:${personal.profiles.email}`}>
+            {personal.profiles.email}<ArrowUpRight size={20} />
+          </a>
         </div>
         <SocialLinks footer />
         <div className="footer-bottom">

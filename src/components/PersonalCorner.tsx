@@ -7,6 +7,7 @@ import { DiveCrew } from "./DiveCrew";
 import { PixelArt } from "./PixelArt";
 import {
   bookshelf,
+  favoriteBooks,
   games,
   personal,
   currentVerse as verse,
@@ -113,6 +114,20 @@ export function PersonalCorner() {
             {current.note && <p>{current.note}</p>}
           </div>
           <p className="sr-only">Hover, tap, or tab through the spines.</p>
+          <section className="favorite-books" aria-labelledby="favorite-books-title">
+            <h4 id="favorite-books-title" className="eyebrow">All-time favorites</h4>
+            <ul>
+              {favoriteBooks.map((book) => (
+                <li key={book.title}>
+                  <span className="favorite-book-spine" aria-hidden="true" />
+                  <div>
+                    <h5>{book.title}</h5>
+                    <p>{book.author}</p>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </section>
         </article>
         <div className="personal-side">
           <DailyVerse />
