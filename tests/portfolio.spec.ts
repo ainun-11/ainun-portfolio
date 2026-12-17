@@ -61,11 +61,13 @@ test("renders the portfolio without overflow, missing images, or runtime errors"
 test("four design and development projects filter separately from research", async ({ page }) => {
   await page.goto("/");
   await page.getByRole("button", { name: "Design", exact: true }).click();
-  await expect(page.locator(".project-card")).toHaveCount(1);
-  await expect(page.locator(".project-card h3")).toHaveText("Kovira");
-  await expect(page.locator(".project-card")).toContainText("Product Design · Glosper Studio");
-  await expect(page.locator(".project-primary")).toHaveAttribute("href", "https://github.com/Glospers/Kovira");
-  await expect(page.locator(".project-links").getByRole("link", { name: "GitHub", exact: true })).toHaveAttribute("href", "https://github.com/ainun-11/Kovira");
+  await expect(page.locator(".project-card h3")).toHaveText(["Kovira", "Yummunity"]);
+  const kovira = page.locator(".project-studio");
+  await expect(kovira).toContainText("Product Design · Glosper Studio");
+  await expect(kovira.locator(".project-primary")).toHaveAttribute("href", "https://github.com/Glospers/Kovira");
+  await expect(kovira.getByRole("link", { name: "GitHub", exact: true })).toHaveAttribute("href", "https://github.com/ainun-11/Kovira");
+  const yummunity = page.locator(".project-card").filter({ hasText: "Yummunity" });
+  await expect(yummunity.locator(".project-role a")).toHaveText("Glosper Studio");
   await page.getByRole("button", { name: "Development", exact: true }).click();
   await expect(page.locator(".project-card")).toHaveCount(3);
   await expect(page.locator(".project-card h3")).toHaveText(["Yummunity", "Scribbler", "TravelStay Bangladesh"]);
@@ -76,6 +78,7 @@ test("four design and development projects filter separately from research", asy
     .getByRole("button", { name: "All" })
     .click();
   await expect(page.locator(".project-card")).toHaveCount(4);
+  await expect(yummunity).toHaveCount(1);
   await expect(page.locator(".research-details, .project-card details")).toHaveCount(0);
   await expect(page.locator("main")).not.toContainText(/Explore this research|Explore my research|Methodology/);
 });

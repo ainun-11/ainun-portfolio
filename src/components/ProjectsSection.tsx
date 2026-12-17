@@ -23,11 +23,11 @@ function ProjectCard({ project }: { project: Project }) {
       </div>
       <div className="project-text">
         <div className="project-labels">
-          <p className="eyebrow">{project.category}</p>
+          <p className="eyebrow">{project.categories.join(" & ")}</p>
           {project.status && <span className="status-pill" data-active="true"><i />{project.status}</span>}
         </div>
         <h3>{destination ? <a className="project-primary" href={destination} target="_blank" rel="noopener noreferrer">{project.title}<ArrowUpRight size={22} /></a> : project.title}</h3>
-        {project.role && <p className="project-role">{project.role} · <a href={personal.organizationUrl} target="_blank" rel="noopener noreferrer">{personal.organization}</a></p>}
+        {project.organization && <p className="project-role">{project.role && `${project.role} · `}<a href={personal.organizationUrl} target="_blank" rel="noopener noreferrer">{project.organization}</a></p>}
         <p>{project.description}</p>
         {project.contribution && <p className="project-contribution"><strong>My contribution:</strong> {project.contribution}</p>}
         {destination && <div className="project-links">
@@ -43,7 +43,7 @@ function ProjectCard({ project }: { project: Project }) {
 export function ProjectsSection() {
   const [category, setCategory] = useState<(typeof categories)[number]>("All");
   const featured = projects.filter((project) => project.featured);
-  const visible = featured.filter((project) => category === "All" || project.category === category);
+  const visible = featured.filter((project) => category === "All" || project.categories.includes(category));
   return (
     <section id="projects" className="projects-section section-wrap" aria-labelledby="projects-title">
       <div className="section-heading">

@@ -4,9 +4,10 @@ export type Link = { label: string; href: string };
 export type Project = {
   slug: string;
   title: string;
-  category: "Design" | "Development";
+  categories: ("Design" | "Development")[];
   description: string;
   role?: string;
+  organization?: string;
   contribution?: string;
   status?: string;
   official?: string;
@@ -150,9 +151,10 @@ export const projects: Project[] = [
   {
     slug: "kovira",
     title: "Kovira",
-    category: "Design",
+    categories: ["Design"],
     description: "An offline-first personal ledger designed around everyday financial practices, including cash, mobile wallets, bank accounts and informal debts.",
     role: "Product Design",
+    organization: personal.organization,
     contribution: "Product and interface design.",
     github: "https://github.com/ainun-11/Kovira",
     official: "https://github.com/Glospers/Kovira",
@@ -164,7 +166,8 @@ export const projects: Project[] = [
   {
     slug: "yummunity",
     title: "Yummunity",
-    category: "Development",
+    categories: ["Design", "Development"],
+    organization: personal.organization,
     description: "Turn nearly 800 recipes into shopping lists with real pack sizes. Compare brands, share packs across meals, and see the cost per serving.",
     tools: ["Next.js", "NestJS", "Prisma"],
     github: "https://github.com/ainun-11/Yummunity-blog",
@@ -174,7 +177,7 @@ export const projects: Project[] = [
   {
     slug: "scribbler",
     title: "Scribbler",
-    category: "Development",
+    categories: ["Development"],
     description: "A real-time collaborative drawing application.",
     tools: ["Socket.IO", "Express"],
     github: "https://github.com/ainun-11/scribbler-realtime",
@@ -184,7 +187,7 @@ export const projects: Project[] = [
   {
     slug: "travelstay",
     title: "TravelStay Bangladesh",
-    category: "Development",
+    categories: ["Development"],
     description: "A Flutter application interface for travel and stay management in Bangladesh.",
     tools: ["Flutter"],
     github: "https://github.com/ainun-11/travelstay-bangladesh",
