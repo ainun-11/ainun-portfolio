@@ -117,8 +117,12 @@ test("navigation works and accessibility scan passes", async ({
     await page.locator('nav a[href="#research"]').focus();
     await page.keyboard.press("Tab");
     await expect(page.locator('nav a[href="#projects"]')).toBeFocused();
-    await expect.poll(() => page.locator('nav a[href="#projects"]').evaluate(link => getComputedStyle(link, "::before").opacity)).toBe("1");
-    await expect.poll(() => page.locator('nav a[href="#research"]').evaluate(link => getComputedStyle(link, "::before").opacity)).toBe("1");
+    await expect.poll(() => page.locator(".nav-bubble").evaluate(bubble => {
+      const marker = bubble.getBoundingClientRect();
+      const label = document.activeElement!.getBoundingClientRect();
+      return marker.top >= label.bottom - 4 &&
+        Math.abs(marker.left + marker.width / 2 - label.left - label.width / 2) < 2;
+    })).toBe(true);
     await page.locator('nav a[href="#research"]').focus();
   }
   if (testInfo.project.name === "mobile")
