@@ -58,24 +58,37 @@
   background: linear-gradient(112deg, transparent 35%, #ffffff00 44%, #ffffff55 49%, transparent 55%);
   animation: water-glint 12s ease-in-out infinite alternate;
 }
+.navigation { padding-bottom: 0; }
 .navigation a { position: relative; z-index: 1; }
 .navigation a::before {
   content: "";
   position: absolute;
-  inset: 2px -10px;
+  inset: -7px -12px;
+  pointer-events: none;
   z-index: -1;
-  border-radius: 48% 52% 54% 46% / 55% 46% 54% 45%;
-  background: #f5fcf246;
-  box-shadow: inset 0 1px 0 #ffffff80;
+  border-radius: 50%;
+  border: 1px solid #ffffffcf;
+  background:
+    radial-gradient(ellipse 9% 5% at 34% 12%, white 40%, transparent 100%),
+    radial-gradient(circle 2px at 21% 24%, white 60%, transparent),
+    radial-gradient(ellipse 13% 4% at 67% 89%, #fff9, transparent),
+    radial-gradient(ellipse closest-side, #ffffff32 46%, #ffffff66 75%, transparent 97%),
+    linear-gradient(145deg, #faf2d4a1, #9ad9e588 32%, #ffffff33 54%, #e1a3c397 80%, #a3cbe3ad);
+  box-shadow: inset 1px 2px 3px #fff, inset -2px -3px 5px #948eb859, 0 0 0 1px #6586a044, 0 3px 6px #52657820;
   opacity: 0;
   transform: scale(.88);
   transition: opacity 200ms ease, transform 250ms cubic-bezier(.22,1,.36,1);
 }
-.navigation a:hover::before, .navigation a:focus-visible::before, .navigation a[aria-current="location"]::before { opacity: 1; transform: scale(1); }
-.navigation a[aria-current="location"]::before {
-  border: 1px solid #ffffffb0;
-  background: radial-gradient(ellipse at 28% 18%, #ffffff85, transparent 50%), linear-gradient(135deg, #e0decd80, #b5d1d380 50%, #d8b3bc75);
-  box-shadow: inset 0 1px 3px #ffffffe0, inset 0 -2px 5px #8690a233, 0 1px 5px #343f5212;
+@media (hover: hover) and (pointer: fine) {
+  .navigation a:hover::before { opacity: .65; transform: scale(.94); }
+}
+.navigation a:focus-visible::before, .navigation a[aria-current="location"]::before { opacity: 1; transform: scale(1); }
+@media (max-width: 1000px) {
+  .navigation a::before { inset: -5px -7px; }
+}
+@media (max-width: 760px) {
+  .navigation a { align-self: center; padding-inline: 14px; }
+  .navigation a::before { inset: 0; }
 }
 .navigation a:focus-visible::before { transition: none; }
 .nav-bubble > svg { animation: navigation-buoy 5s ease-in-out infinite alternate; }
