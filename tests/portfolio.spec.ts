@@ -47,9 +47,9 @@ test("renders the portfolio without overflow, missing images, or runtime errors"
   await expect(
     page.getByRole("link", { name: "LinkedIn", exact: true }).first(),
   ).toHaveAttribute("href", "https://www.linkedin.com/in/atika-h-ainun/");
-  await expect(
-    page.getByRole("link", { name: "ORCID", exact: true }).first(),
-  ).toHaveAttribute("href", "https://orcid.org/0009-0002-2614-6377");
+  await expect(page.getByRole("link", { name: "ORCID", exact: true })).toHaveCount(0);
+  await expect(page.getByRole("link", { name: "Email", exact: true })).toHaveCount(0);
+  await expect(page.locator(".contact-email")).toHaveAttribute("href", "mailto:atikaainun11@gmail.com");
   await expect(page.getByRole("link", { name: "CV", exact: true })).toHaveCount(
     2,
   );
@@ -58,7 +58,7 @@ test("renders the portfolio without overflow, missing images, or runtime errors"
   expect(footerShell?.width).toBeLessThanOrEqual(48);
 });
 
-test("three design and development projects filter separately from research", async ({ page }) => {
+test("four design and development projects filter separately from research", async ({ page }) => {
   await page.goto("/");
   await page.getByRole("button", { name: "Design", exact: true }).click();
   await expect(page.locator(".project-card")).toHaveCount(1);
@@ -67,16 +67,17 @@ test("three design and development projects filter separately from research", as
   await expect(page.locator(".project-primary")).toHaveAttribute("href", "https://github.com/Glospers/Kovira");
   await expect(page.locator(".project-links").getByRole("link", { name: "GitHub", exact: true })).toHaveAttribute("href", "https://github.com/ainun-11/Kovira");
   await page.getByRole("button", { name: "Development", exact: true }).click();
-  await expect(page.locator(".project-card")).toHaveCount(2);
-  await expect(page.locator(".project-card h3")).toHaveText(["Yummunity", "Scribbler"]);
+  await expect(page.locator(".project-card")).toHaveCount(3);
+  await expect(page.locator(".project-card h3")).toHaveText(["Yummunity", "Scribbler", "TravelStay Bangladesh"]);
+  await expect(page.locator(".project-travel .project-primary")).toHaveAttribute("href", "https://github.com/ainun-11/travelstay-bangladesh");
   await expect(page.getByRole("button", { name: "Manuscripts", exact: true })).toHaveCount(0);
   await page
     .getByRole("group", { name: "Filter projects" })
     .getByRole("button", { name: "All" })
     .click();
-  await expect(page.locator(".project-card")).toHaveCount(3);
+  await expect(page.locator(".project-card")).toHaveCount(4);
   await expect(page.locator(".research-details, .project-card details")).toHaveCount(0);
-  await expect(page.locator("main")).not.toContainText(/TravelStay|Explore this research|Explore my research|Methodology/);
+  await expect(page.locator("main")).not.toContainText(/Explore this research|Explore my research|Methodology/);
 });
 
 test("bookshelf has exactly three selectable books", async ({ page }) => {

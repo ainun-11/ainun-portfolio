@@ -32,10 +32,9 @@ test("research, prospective interests, metadata and overlapping journey stay dis
   await expect(page.locator(".hero-identity")).toHaveCount(0);
   await page.locator(".hero-actions").getByRole("link", { name: "Research", exact: true }).click();
   await expect(page).toHaveURL(/#research$/);
-  await expect(page.locator(".research-entry")).toHaveCount(4);
+  await expect(page.locator(".research-experience, .research-entry")).toHaveCount(0);
   await expect(page.locator(".research-emerging")).toHaveText("Emerging research interest");
   await expect(page.locator(".research-directions")).toContainText("prospective directions, rather than completed studies");
-  await expect(page.locator(".research-status")).toHaveText("Ongoing research; first-authored manuscript under peer review.");
   await expect(page.locator(".research-entry a")).toHaveCount(0);
   await expect(page.locator(".journey-timeline .experience")).toHaveCount(5);
   await expect(page.locator('.journey-timeline .experience[data-active="true"]')).toHaveCount(2);

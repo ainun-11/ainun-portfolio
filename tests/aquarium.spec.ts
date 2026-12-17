@@ -200,7 +200,7 @@ test("active green indicators, independent cats and unique project illustrations
         .first()
         .evaluate((e) => getComputedStyle(e).backgroundColor),
     ).toBe("rgb(79, 143, 112)");
-  await expect(page.locator(".project-symbol .world-art")).toHaveCount(3);
+  await expect(page.locator(".project-symbol .world-art")).toHaveCount(4);
   await expect(page.locator(".mascot-float img")).toHaveAttribute(
     "src",
     /empty-bubble/,

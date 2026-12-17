@@ -4,20 +4,20 @@ All frequently updated content lives in `src/content/portfolio.ts`. Components s
 
 ## Profiles and assets
 
-- `personal.profiles`: GitHub, LinkedIn, ORCID, Google Scholar, public email, and CV. The final public academic CV is hosted unchanged at `public/Atika_Hossain_Ainun_CV.pdf`. The hero provides a new-tab PDF link and a download link. Do not copy private CV versions, manuscripts, or research data into `public/`.
+- `personal.profiles`: GitHub, LinkedIn, ORCID, Google Scholar, public email, and CV. The final public academic CV is hosted unchanged at `public/Atika_Hossain_Ainun_CV.pdf`. The hero provides a new-tab PDF link and a download link. ORCID and email are omitted from social buttons; the email remains in the contact section. Do not copy private CV versions, manuscripts, or research data into `public/`.
 - `personal.siteUrl`: your final HTTPS domain. This enables canonical URLs and the correct social image origin.
 - `personal.assets`: the original mascot PNGs remain unchanged. The hero uses `emptyBubble`, the existing fish-free bubble artwork. Ambient and game fish use the separate original fish sprite. Next.js delivers optimized renditions without changing source files, aspect ratio, or transparency.
 - `personal.curiosity`: optional status. Leave blank to hide it.
 
 ## Research and experience
 
-`research` contains the central question, overarching area, three connected interests, and prospective directions. Responsible AI is explicitly an emerging interest. `interests` contains related interdisciplinary interests. `researchExperiences` contains the four approved research summaries, separately from design and development projects. These entries are research experiences, not publications. Only the approved thesis title is displayed; do not add the unpublished manuscript title, venue, findings, novel mechanisms, research data, or thesis/platform download links.
+`research` contains the central question, overarching area, three connected interests, and prospective directions. Responsible AI is explicitly an emerging interest. `interests` contains related interdisciplinary interests. The dedicated research experience subsection has been removed at the owner?s request. Research history remains in the compact journey and the unchanged public CV; do not add the unpublished manuscript title, venue, findings, novel mechanisms, research data, or thesis/platform download links.
 
 The hero uses `personal.introduction`, `personal.background`, and `personal.motto`. `experience` drives the chronological journey, with two ongoing roles shown honestly as overlapping periods. Do not add scores, honors, or unsupported accomplishments. The browser title is the owner's name, without professional labels.
 
 ## Projects
 
-The three featured projects are Kovira, Yummunity and Scribbler. Filters are All, Design and Development. Set `featured: false` to archive a project; TravelStay remains configured this way. Cards display approved descriptions, documented contributions and existing links. `official` is the primary destination when present, otherwise `github`; `live` is the optional Google Play destination for Kovira. Kovira is credited as product and interface design at Glosper Studio, not independent application development.
+The four featured projects are Kovira, Yummunity, Scribbler and TravelStay Bangladesh. Filters are All, Design and Development. Set `featured: false` to archive a project. Cards display approved descriptions, documented contributions and existing links. `official` is the primary destination when present, otherwise `github`; `live` is the optional Google Play destination for Kovira. Kovira is credited as product and interface design at Glosper Studio, not independent application development.
 
 Until real covers are supplied, the site shows decorative pixel-art compositions, not simulated product screenshots. Empty-content labels are not shown in the production interface. Place actual images in `public/images` and set a root-relative path. Add a factual description and process when ready.
 

@@ -1,4 +1,4 @@
-﻿import { interests, research, researchExperiences } from "@/content/portfolio";
+﻿import { interests, research } from "@/content/portfolio";
 
 export function ResearchSection() {
   return (
@@ -35,29 +35,6 @@ export function ResearchSection() {
           ))}
         </ul>
       </div>
-      <section className="research-experience" aria-labelledby="research-experience-title">
-        <div className="research-subheading">
-          <p className="eyebrow">Inquiry in practice</p>
-          <h3 id="research-experience-title">Research experience.</h3>
-        </div>
-        <div className="research-experience-list">
-          {researchExperiences.map((item) => (
-            <article className="research-entry" key={item.title}>
-              <div className="research-entry-meta">
-                <p>{item.period}</p>
-                {item.context && <p>{item.context}</p>}
-              </div>
-              <div className="research-entry-copy">
-                <h4>{item.title}</h4>
-                <p>{item.description}</p>
-                {item.thesisTitle && <p className="thesis-title"><span>Thesis title:</span> <cite>{item.thesisTitle}</cite></p>}
-                {item.focus && <p>{item.focus}</p>}
-                {item.status && <p className="research-status">{item.status}</p>}
-              </div>
-            </article>
-          ))}
-        </div>
-      </section>
       <aside className="research-directions" aria-labelledby="research-directions-title">
         <div>
           <p className="eyebrow">Looking ahead</p>

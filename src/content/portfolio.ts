@@ -94,43 +94,6 @@ export const research = {
   directions: "My foundational research context is intimate partner violence. I am interested in extending this work toward adolescent privacy and safety and, potentially, older adults’ experiences with technology. These are prospective directions, rather than completed studies.",
 };
 
-export const researchExperiences: {
-  title: string;
-  period: string;
-  context?: string;
-  description: string;
-  status?: string;
-  thesisTitle?: string;
-  focus?: string;
-}[] = [
-  {
-    title: "Independent Research: Safety and Survivor Agency",
-    period: "2025–Present",
-    description: "Examining how interpersonal surveillance and sociotechnical constraints shape safety, agency, and help-seeking. My work involves inductive coding, thematic analysis, and the exploration of plausible deniability and discreet interaction design.",
-    status: "Ongoing research; first-authored manuscript under peer review.",
-  },
-  {
-    title: "Technology-Mediated Safety and Support",
-    period: "2024–2025",
-    context: "Undergraduate thesis, BRAC University",
-    description: "Investigated the design of safety and support technologies for domestic abuse survivors. Led three iterative design phases, progressing from paper prototypes to a high-fidelity Figma prototype, informed by survivors, frontline professionals, and legal practitioners.",
-    thesisTitle: "A Comprehensive Safety and Support Platform for Domestic Abuse Victims",
-    focus: "The research explored plausible deniability, discreet authentication, functional decoy interfaces, consent-centered interactions, and cognitive accessibility.",
-  },
-  {
-    title: "ML-Assisted Qualitative Analysis",
-    period: "2024",
-    context: "Individual research project",
-    description: "Independently developed an exploratory NLP pipeline using text preprocessing, clustering, and association mining to investigate computational support for inductive coding and thematic analysis of qualitative interview data.",
-  },
-  {
-    title: "Technology Adoption Among Next-Generation Farmers (HCI4D)",
-    period: "2023",
-    context: "Group research project",
-    description: "Interviewed farmers and domain experts to investigate barriers to AI and IoT adoption in agricultural practice and proposed user-centered design strategies.",
-  },
-];
-
 export const experience: {
   role: string;
   organization?: string;
@@ -224,10 +187,10 @@ export const projects: Project[] = [
     slug: "travelstay",
     title: "TravelStay Bangladesh",
     category: "Development",
-    description: "A travel and stay interface built with Flutter.",
+    description: "A Flutter application interface for travel and stay management in Bangladesh.",
     tools: ["Flutter"],
     github: "https://github.com/ainun-11/travelstay-bangladesh",
-    featured: false,
+    featured: true,
     motif: "travel",
   },
 ];
