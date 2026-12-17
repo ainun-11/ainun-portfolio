@@ -1,6 +1,6 @@
-# Ainun — Beneath the Surface
+# Beneath the Surface
 
-A responsive Next.js portfolio for Atika Hossain Ainun, with original mascot artwork, research and project sections, a personal corner, and the optional Bubble Munch game.
+A responsive Next.js portfolio with original mascot artwork, research and project sections, a personal corner, and the optional Bubble Munch game.
 
 ## Local development
 
