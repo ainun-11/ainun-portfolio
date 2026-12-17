@@ -111,18 +111,11 @@ test("navigation works and accessibility scan passes", async ({
     "location",
   );
   if (testInfo.project.name !== "mobile") {
-    await page.locator('nav a[href="#projects"]').focus();
-    await expect
-      .poll(async () => {
-        const bubble = await page.locator(".nav-bubble").boundingBox();
-        const link = await page
-          .locator('nav a[href="#projects"]')
-          .boundingBox();
-        return Math.abs(
-          bubble!.x + bubble!.width / 2 - (link!.x + link!.width / 2),
-        );
-      })
-      .toBeLessThan(2);
+    await page.locator('nav a[href="#research"]').focus();
+    await page.keyboard.press("Tab");
+    await expect(page.locator('nav a[href="#projects"]')).toBeFocused();
+    await expect.poll(() => page.locator('nav a[href="#projects"]').evaluate(link => getComputedStyle(link, "::before").opacity)).toBe("1");
+    await expect.poll(() => page.locator('nav a[href="#research"]').evaluate(link => getComputedStyle(link, "::before").opacity)).toBe("1");
     await page.locator('nav a[href="#research"]').focus();
   }
   if (testInfo.project.name === "mobile")

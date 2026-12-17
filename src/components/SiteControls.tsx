@@ -20,28 +20,7 @@ export function SiteControls({ children }: { children: React.ReactNode }) {
   const [reduced, setReduced] = useState(true);
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState("home");
-  const navRef = useRef<HTMLElement>(null);
   const headerRef = useRef<HTMLElement>(null);
-  const [preview, setPreview] = useState<string | null>(null);
-  const [marker, setMarker] = useState({ x: 0, y: 0 });
-  useEffect(() => {
-    const update = () => {
-      const nav = navRef.current;
-      const link = nav?.querySelector<HTMLAnchorElement>(
-        `a[href="#${preview || active}"]`,
-      );
-      if (nav && link)
-        setMarker({
-          x: link.offsetLeft + link.offsetWidth / 2 - 7,
-          y: link.offsetTop + link.offsetHeight - 3,
-        });
-    };
-    update();
-    const observer = new ResizeObserver(update);
-    if (navRef.current) observer.observe(navRef.current);
-    document.fonts.ready.then(update);
-    return () => observer.disconnect();
-  }, [active, preview, open]);
   useEffect(() => {
     const preference = matchMedia("(prefers-reduced-motion: reduce)");
     const update = () => setReduced(preference.matches);
@@ -52,21 +31,28 @@ export function SiteControls({ children }: { children: React.ReactNode }) {
       /* Storage is optional. */
     }
     preference.addEventListener("change", update);
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) setActive(entry.target.id);
-        });
-      },
-      { rootMargin: "-15% 0px -65% 0px" },
-    );
-    navigation.forEach(([id]) => {
-      const section = document.getElementById(id);
-      if (section) observer.observe(section);
-    });
+    let scrollFrame = 0;
+    const updateActive = () => {
+      scrollFrame = 0;
+      const readingLine = Math.max(110, window.innerHeight * 0.25);
+      const atBottom = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
+      const section = [...navigation].reverse().find(([id]) => {
+        const element = document.getElementById(id);
+        return element && element.getBoundingClientRect().top <= readingLine;
+      });
+      setActive(atBottom ? "contact" : section?.[0] || "home");
+    };
+    const scheduleActive = () => {
+      if (!scrollFrame) scrollFrame = requestAnimationFrame(updateActive);
+    };
+    updateActive();
+    window.addEventListener("scroll", scheduleActive, { passive: true });
+    window.addEventListener("resize", scheduleActive);
     return () => {
       preference.removeEventListener("change", update);
-      observer.disconnect();
+      window.removeEventListener("scroll", scheduleActive);
+      window.removeEventListener("resize", scheduleActive);
+      cancelAnimationFrame(scrollFrame);
     };
   }, []);
   useEffect(() => {
@@ -147,33 +133,17 @@ export function SiteControls({ children }: { children: React.ReactNode }) {
             Ainun 11
           </a>
           <nav
-            ref={navRef}
-            onMouseLeave={() => setPreview(null)}
-            onBlur={(event) => {
-              if (!event.currentTarget.contains(event.relatedTarget))
-                setPreview(null);
-            }}
             id="main-navigation"
             className={open ? "navigation is-open" : "navigation"}
             aria-label="Main navigation"
           >
-            <span
-              className="nav-bubble"
-              aria-hidden="true"
-              style={{ transform: `translate(${marker.x}px, ${marker.y}px)` }}
-            >
-              <PixelArt kind="bubble" />
-            </span>
             {navigation.map(([id, label]) => (
               <a
                 key={id}
                 href={`#${id}`}
                 aria-current={active === id ? "location" : undefined}
-                onMouseEnter={() => setPreview(id)}
-                onFocus={() => setPreview(id)}
                 onClick={() => {
                   setActive(id);
-                  setPreview(null);
                   setOpen(false);
                 }}
               >

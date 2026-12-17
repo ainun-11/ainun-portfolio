@@ -71,7 +71,12 @@
   transform: scale(.88);
   transition: opacity 200ms ease, transform 250ms cubic-bezier(.22,1,.36,1);
 }
-.navigation a:hover::before, .navigation a:focus-visible::before { opacity: 1; transform: scale(1); }
+.navigation a:hover::before, .navigation a:focus-visible::before, .navigation a[aria-current="location"]::before { opacity: 1; transform: scale(1); }
+.navigation a[aria-current="location"]::before {
+  border: 1px solid #ffffffb0;
+  background: radial-gradient(ellipse at 28% 18%, #ffffff85, transparent 50%), linear-gradient(135deg, #e0decd80, #b5d1d380 50%, #d8b3bc75);
+  box-shadow: inset 0 1px 3px #ffffffe0, inset 0 -2px 5px #8690a233, 0 1px 5px #343f5212;
+}
 .navigation a:focus-visible::before { transition: none; }
 .nav-bubble > svg { animation: navigation-buoy 5s ease-in-out infinite alternate; }
 .site-header:focus-within .nav-bubble > svg { animation-play-state: paused; }

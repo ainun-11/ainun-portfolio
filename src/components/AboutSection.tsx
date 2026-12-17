@@ -7,7 +7,7 @@ export function AboutSection() {
       <div className="journey-heading">
         <p className="eyebrow">Academic &amp; professional journey</p>
         <h2 id="about-title">Where I&apos;ve been,<br /><em>where I&apos;m going.</em></h2>
-        <p>Research, study, and design—sometimes alongside one another.</p>
+        <p>Research, study, and design, sometimes alongside one another.</p>
       </div>
       <ol className="journey-timeline">
         {experience.map((item) => (
