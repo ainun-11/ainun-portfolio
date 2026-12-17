@@ -1,40 +1,48 @@
-<<<<<<< HEAD
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Ainun — Beneath the Surface
 
-## Getting Started
+A responsive Next.js portfolio for Atika Hossain Ainun, with original mascot artwork, research and project sections, a personal corner, and the optional Bubble Munch game.
 
-First, run the development server:
+## Local development
 
-```bash
+With Node.js 22 or later installed:
+
+```sh
+npm ci
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Visit http://localhost:3000. For a production preview, run `npm run build` followed by `npm start`. Geist and Cormorant Garamond are bundled locally, with their OFL licenses in `public/fonts`; builds no longer require Google Fonts network access.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+A portable Node.js runtime is already available locally in `.local/node-v22.24.0-win-x64`. If Node is not on your Windows PATH:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```powershell
+$env:PATH = "$PWD\.local\node-v22.24.0-win-x64;$env:PATH"
+npm.cmd run dev
+```
 
-## Learn More
+## Content
 
-To learn more about Next.js, take a look at the following resources:
+Edit `src/content/portfolio.ts`. See [CONTENT_GUIDE.md](CONTENT_GUIDE.md) for profiles, CV, publications, projects, books, games, and poetry. Missing profile links are hidden. No backend or credentials are required.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Deploy to Vercel
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Push this project to a personal GitHub repository, then import it at https://vercel.com/new using a free Hobby account for personal, non-commercial use.
 
-## Deploy on Vercel
+- Framework preset: Next.js
+- Root directory: `./`
+- Node.js version: 22.x (also specified in `package.json`)
+- Build command: `npm run build`
+- Output directory: leave the Next.js default
+- Environment variables: none required
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Click Deploy to get a `vercel.app` address. Subsequent pushes to the production branch trigger a new deployment automatically. Keep `.local`, `node_modules`, `.next`, `.vercel`, and environment files out of Git; `.gitignore` already excludes them.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
-=======
-# my-portfolio
->>>>>>> 0edcfe3c2d8e5e20437dfc2f9c610fe6543b4e6c
+## Checks
+
+```sh
+npm run lint
+npm run build
+npx playwright test
+```
+
+Browser tests use installed Google Chrome and expect a server at http://127.0.0.1:3000. They cover desktop, tablet, mobile, accessibility, keyboard and pointer gameplay, reduced motion, filtering, and bookshelf selection. Screenshots and traces go to `.local/`.

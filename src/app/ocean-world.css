@@ -1,0 +1,996 @@
+/* The environmental layer extends the existing editorial system. */
+.pixel-art {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.contact-shell.pixel-art {
+  width: 42px;
+}
+.pixel-ocean-bubble {
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+}
+.pixel-ocean-bubble > svg {
+  width: 100%;
+  height: 100%;
+}
+.underwater-environment {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+  contain: paint;
+}
+.water-light {
+  position: absolute;
+  width: 130%;
+  left: -15%;
+  height: 1350px;
+  opacity: 0.35;
+  background: repeating-conic-gradient(
+    from 152deg at 55% -10%,
+    transparent 0deg 12deg,
+    #fff8 13deg 15deg,
+    transparent 18deg 29deg
+  );
+  mask-image: linear-gradient(#000a, transparent 95%);
+  transform-origin: center top;
+  animation: water-light-drift 28s ease-in-out infinite alternate;
+}
+.water-light-surface {
+  top: 0;
+}
+.water-light-depth {
+  top: 45%;
+  opacity: 0.18;
+  height: 1700px;
+  animation-delay: -14s;
+}
+.ocean-habitat {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 450px;
+}
+.habitat-depth {
+  position: absolute;
+  inset: 0;
+  --reading-edge: max(20px, calc((100vw - 1160px) / 2));
+  mask-image: linear-gradient(
+    to right,
+    #000,
+    #000 calc(var(--reading-edge) - 40px),
+    transparent var(--reading-edge),
+    transparent calc(100% - var(--reading-edge)),
+    #000 calc(100% - var(--reading-edge) + 40px),
+    #000
+  );
+}
+.habitat-reef {
+  position: absolute;
+  width: clamp(145px, 18vw, 245px);
+  bottom: 50px;
+  opacity: 0.72;
+}
+.reef-near {
+  left: -65px;
+}
+.reef-far {
+  right: -76px;
+  bottom: 145px;
+  width: 180px;
+  opacity: 0.4;
+}
+.habitat-1 .reef-near,
+.habitat-3 .reef-near,
+.habitat-5 .reef-near {
+  left: auto;
+  right: -60px;
+}
+.habitat-1 .reef-far,
+.habitat-3 .reef-far,
+.habitat-5 .reef-far {
+  right: auto;
+  left: -85px;
+}
+.habitat-shell {
+  position: absolute;
+  width: 44px;
+  bottom: 42px;
+  left: 8%;
+  opacity: 0.7;
+  transform: rotate(-14deg);
+}
+.habitat-1 .habitat-shell,
+.habitat-3 .habitat-shell {
+  left: auto;
+  right: 7%;
+}
+.kelp-frond {
+  transform-origin: 22% 95%;
+  animation: kelp-sway 12s ease-in-out infinite alternate;
+}
+.coral-frond {
+  transform-origin: 57% 95%;
+  animation: kelp-sway 17s ease-in-out -5s infinite alternate-reverse;
+}
+.rising-bubble {
+  position: absolute;
+  width: 38px;
+  left: 3%;
+  bottom: 45px;
+  opacity: 0.65;
+  animation: bubble-rise 24s linear infinite;
+  animation-delay: var(--bubble-delay);
+}
+.rising-bubble-1 {
+  left: 8%;
+  bottom: 90px;
+  width: 20px;
+  animation-duration: 29s;
+  opacity: 0.5;
+}
+.rising-bubble-2 {
+  left: auto;
+  right: 3%;
+  bottom: 130px;
+  width: 48px;
+  animation-duration: 33s;
+}
+.rising-bubble-3 {
+  left: auto;
+  right: 9%;
+  bottom: 15px;
+  width: 26px;
+  animation-duration: 27s;
+}
+.companion-route {
+  position: absolute;
+  top: 15px;
+  width: 100%;
+  height: 150px;
+  mask-image: linear-gradient(90deg, #000 0 10%, #0004 24% 76%, #000 90%);
+}
+.companion-encounter {
+  position: absolute;
+  left: 0;
+  width: 130px;
+  height: 130px;
+  animation: companion-crossing 65s linear infinite;
+  animation-delay: var(--scene-delay);
+}
+.companion-fish {
+  position: absolute;
+  width: 94px;
+  top: 20px;
+  right: 0;
+  animation: companion-nibble 9s ease-in-out infinite;
+}
+.companion-bubble {
+  position: absolute;
+  width: 23px;
+  top: 54px;
+  left: 9px;
+  animation: encounter-bubble 9s ease-in-out infinite;
+}
+.companion-sparkle {
+  position: absolute;
+  width: 18px;
+  top: 47px;
+  left: 9px;
+  animation: encounter-sparkle 9s ease-in-out infinite;
+}
+.habitat-sparkle {
+  position: absolute;
+  width: 20px;
+  right: 7%;
+  top: 180px;
+  animation: glimmer 8s ease-in-out infinite;
+}
+.ocean-habitat[data-visible="false"] *,
+.underwater-environment[data-sleeping="true"] * {
+  animation-play-state: paused !important;
+}
+.research-feature {
+  background: #edf1ebc9;
+  border-color: #ffffffe0;
+}
+.research-feature-copy {
+  position: relative;
+  background: #f1f3ed36;
+}
+.research-illustration {
+  background: linear-gradient(145deg, #dce7df, #bbced3);
+}
+.research-illustration > img {
+  object-fit: cover;
+}
+.research-shell {
+  width: 120px;
+}
+.research-rings {
+  opacity: 0.6;
+}
+.research-methodology {
+  margin-block: 18px;
+}
+.detail-content h4 {
+  font-size: 12px;
+  font-weight: 600;
+  margin: 16px 0 8px;
+}
+.detail-content {
+  font-size: 13px;
+}
+.project-text {
+  position: relative;
+}
+.project-text > p:not(.eyebrow) {
+  font-size: 13px;
+  line-height: 1.8;
+}
+.project-symbol {
+  background: transparent;
+  border: 0;
+  width: 100px;
+  height: 100px;
+}
+.project-symbol svg {
+  width: 90px;
+  height: 90px;
+  filter: drop-shadow(4px 5px 0 #343f5212);
+}
+.project-placeholder::before,
+.project-placeholder::after {
+  opacity: 0.55;
+}
+.project-gallery {
+  display: grid;
+  gap: 16px;
+  margin-top: 20px;
+}
+.project-gallery figure {
+  margin: 0;
+}
+.project-gallery img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 3px;
+}
+.project-gallery figcaption {
+  font-size: 11px;
+  margin-top: 6px;
+}
+.project-text .detail-content {
+  padding: 14px;
+  background: #edf1ebc9;
+  border-radius: 3px;
+}
+.social-icon {
+  width: 46px;
+  height: 46px;
+  background: #f5f3e9a0;
+}
+.social-links > a {
+  font-size: 11px;
+}
+.social-footer .social-icon {
+  background: #e0decd18;
+}
+
+/* Skills remain a quiet part of the professional content, not another card grid. */
+.skills-section {
+  border-top: 1px solid #343f5230;
+  padding: 45px 0 65px;
+}
+.skills-intro {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+.skills-intro > svg {
+  width: 45px;
+}
+.skills-intro h2 {
+  font-size: 39px;
+  margin-top: 9px;
+}
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 35px;
+  margin: 30px 0 0 64px;
+}
+.skill-group h3 {
+  font-size: 12px;
+  font-weight: 550;
+}
+.skill-group ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px 18px;
+  list-style: none;
+  margin: 13px 0 0;
+  padding: 0;
+}
+.skill-group li {
+  font-size: 13px;
+  border-bottom: 1px solid #343f5225;
+  padding-bottom: 4px;
+}
+
+/* The same three-book shelf, now a small illustrated still life. */
+.bookshelf-panel {
+  position: relative;
+  background: #eae7dbf2;
+}
+.bookshelf {
+  padding-right: 45px;
+  gap: 18px;
+}
+.book {
+  background: linear-gradient(
+    90deg,
+    #8690a2 0 11%,
+    #a3adbb 12% 15%,
+    #8e9bac 16% 90%,
+    #7d879a 91%
+  );
+  border: 2px solid #787e91;
+  border-radius: 2px 6px 3px 2px;
+  box-shadow: 5px 4px 0 #8f829728;
+}
+.book::after {
+  content: "";
+  position: absolute;
+  bottom: 7px;
+  left: 12px;
+  right: 4px;
+  height: 4px;
+  border-top: 1px solid #f6ecdb;
+  border-bottom: 1px solid #d4cab5;
+  opacity: 0.65;
+  pointer-events: none;
+}
+.book-1 {
+  background: linear-gradient(
+    90deg,
+    #b68f9f 0 11%,
+    #e1c1c7 12% 15%,
+    #d5b4bd 16% 90%,
+    #b99aa9 91%
+  );
+  border-color: #a48c9e;
+}
+.book-2 {
+  background: linear-gradient(
+    90deg,
+    #88a9a7 0 11%,
+    #d0e3d7 12% 15%,
+    #aac9c4 16% 90%,
+    #86aba9 91%
+  );
+  border-color: #829b9e;
+}
+.book-cover-title {
+  display: grid;
+  place-items: center;
+  padding: 6px;
+  border-color: #f2e9cfb0;
+}
+.book-cover-title > svg {
+  width: 60px;
+  max-width: 100%;
+}
+.book-description {
+  min-height: 65px;
+  margin-top: 25px;
+}
+.bookshelf-flower {
+  position: absolute;
+  width: 68px;
+  right: 17px;
+  top: 233px;
+  pointer-events: none;
+  transform: rotate(4deg);
+}
+.verse-panel {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: #e6dcdde8;
+}
+.verse-panel::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 62px 19px 17px;
+  background:
+    repeating-linear-gradient(transparent 0 28px, #b5a9a51a 29px 30px),
+    #f5eedb70;
+  border: 1px solid #f9f0df9e;
+  transform: rotate(-1deg);
+}
+.poetry-journal {
+  position: absolute;
+  width: 72px;
+  bottom: 15px;
+  right: 15px;
+  transform: rotate(8deg);
+  opacity: 0.85;
+  z-index: -1;
+}
+.verse-panel blockquote {
+  position: relative;
+  margin-inline: 20px;
+}
+.verse-source {
+  margin: 5px 45px 7px;
+}
+.verse-attribution {
+  margin-inline: 45px;
+}
+.gaming-panel {
+  position: relative;
+  padding-right: 115px;
+  min-height: 160px;
+  background: #c7dcddeb;
+}
+.gaming-console {
+  position: absolute;
+  width: 90px;
+  right: 20px;
+  top: 37px;
+  transform: rotate(7deg);
+  transition: transform 200ms ease;
+}
+.aquarium-link {
+  margin-top: 32px;
+  font-size: 12px;
+  line-height: 1.6;
+}
+.gaming-panel .game-entry {
+  position: relative;
+}
+
+/* The aquarium: an illuminated water column and a softly planted floor. */
+.munch-arena {
+  height: 400px;
+  background: linear-gradient(
+    165deg,
+    #e1e8db 0%,
+    #c9dedd 38%,
+    #afc6d0 73%,
+    #aab6ca
+  );
+  border: 2px solid #edf1e6bd;
+  border-radius: 9px;
+}
+.aquarium-light {
+  position: absolute;
+  inset: -15%;
+  background: repeating-conic-gradient(
+    from 158deg at 44% 0,
+    transparent 0deg 10deg,
+    #fff8 13deg 16deg,
+    transparent 20deg 30deg
+  );
+  opacity: 0.28;
+  mask-image: linear-gradient(#000, transparent 90%);
+  transform-origin: top;
+  animation: water-light-drift 20s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+.aquarium-bed {
+  position: absolute;
+  bottom: -15px;
+  left: -10%;
+  width: 120%;
+  height: 60px;
+  border-radius: 50% 50% 0 0;
+  background: linear-gradient(#d8d6bd90, #c4c9bbaa);
+  border-top: 1px solid #e5e0c566;
+  pointer-events: none;
+}
+.game-garden {
+  width: 235px;
+  bottom: -4px;
+  opacity: 0.95;
+  z-index: 0;
+}
+.garden-left {
+  left: -25px;
+}
+.garden-right {
+  right: -20px;
+  width: 210px;
+}
+.aquarium-shell {
+  position: absolute;
+  width: 42px;
+  bottom: 10px;
+  left: 30%;
+  transform: rotate(-12deg);
+  pointer-events: none;
+}
+.aquarium-pearl {
+  position: absolute;
+  width: 23px;
+  bottom: 9px;
+  right: 31%;
+  pointer-events: none;
+}
+.aquarium-sparkle {
+  position: absolute;
+  width: 19px;
+  top: 18%;
+  left: 53%;
+  opacity: 0.65;
+  animation: glimmer 7s ease-in-out infinite;
+  pointer-events: none;
+}
+.game-start {
+  position: relative;
+  z-index: 1;
+}
+.game-start > img {
+  width: 225px;
+}
+.game-start p {
+  font-size: 30px;
+}
+.game-counter {
+  z-index: 5;
+  font-size: 22px;
+}
+.game-counter > span {
+  font-size: 10px;
+}
+.game-fish {
+  z-index: 3;
+}
+.game-fish img {
+  animation: fish-breathe 7s ease-in-out infinite;
+}
+[data-swimming="true"] .game-fish img {
+  animation-play-state: paused;
+}
+.game-bubble {
+  width: 76px;
+  height: 76px;
+  display: grid;
+  place-items: center;
+}
+.bubble-face {
+  width: var(--bubble-size, 50px);
+  height: var(--bubble-size, 50px);
+  border-radius: 0;
+  clip-path: none;
+  background: none;
+  box-shadow: none;
+  animation: aquarium-drift 9s ease-in-out infinite;
+  pointer-events: auto;
+}
+.bubble-face > svg {
+  width: 100%;
+  height: 100%;
+}
+.game-bubble:hover .bubble-face,
+.game-bubble:focus-visible .bubble-face {
+  animation-play-state: paused;
+}
+.game-bubble:focus-visible {
+  outline: 2px solid var(--slate);
+  outline-offset: 1px;
+  border-radius: 50%;
+  background: #f5f0df30;
+}
+.pixel-pop i {
+  width: 5px;
+  height: 5px;
+  animation-duration: 850ms;
+  box-shadow: 2px 2px 0 #ffffff55;
+}
+.pixel-pop i:nth-child(3n) {
+  background: #d2c296;
+}
+.munch-pop-star {
+  position: absolute;
+  width: 28px;
+  height: 28px;
+  margin: -14px;
+  animation: eaten-sparkle 850ms ease-out forwards;
+}
+.game-complete {
+  background: #e9eee5ef;
+  left: 12%;
+  right: 12%;
+}
+.game-bottom {
+  font-size: 11px;
+}
+.game-bottom .text-link {
+  font-size: 11px;
+}
+.footer-garden {
+  width: 285px;
+  bottom: 43px;
+  opacity: 0.9;
+}
+
+@keyframes water-light-drift {
+  from {
+    transform: rotate(-3deg) translateX(-2%);
+  }
+  to {
+    transform: rotate(3deg) translateX(2%);
+  }
+}
+@keyframes kelp-sway {
+  from {
+    transform: skewX(-2deg);
+  }
+  to {
+    transform: skewX(3deg);
+  }
+}
+@keyframes bubble-rise {
+  0% {
+    transform: translate(0, 40px);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.65;
+  }
+  80% {
+    opacity: 0.6;
+  }
+  100% {
+    transform: translate(18px, -300px);
+    opacity: 0;
+  }
+}
+@keyframes companion-crossing {
+  from {
+    transform: translateX(calc(100vw + 80px));
+  }
+  to {
+    transform: translateX(-170px);
+  }
+}
+@keyframes companion-nibble {
+  0%,
+  70%,
+  100% {
+    transform: translate(0, 0);
+  }
+  30% {
+    transform: translate(-5px, -8px);
+  }
+  46%,
+  54% {
+    transform: translate(-20px, 0);
+  }
+}
+@keyframes encounter-bubble {
+  0%,
+  30% {
+    transform: translateY(-2px);
+    opacity: 0.8;
+  }
+  46% {
+    transform: translateY(0);
+    opacity: 0.8;
+  }
+  52%,
+  80% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0.8;
+  }
+}
+@keyframes encounter-sparkle {
+  0%,
+  45%,
+  72%,
+  100% {
+    opacity: 0;
+  }
+  53% {
+    opacity: 1;
+  }
+  70% {
+    transform: translateY(-14px);
+    opacity: 0;
+  }
+}
+@keyframes aquarium-drift {
+  0%,
+  100% {
+    transform: translate(calc(-7px * var(--drift-direction)), 8px);
+  }
+  33% {
+    transform: translate(calc(10px * var(--drift-direction)), -15px);
+  }
+  66% {
+    transform: translate(calc(3px * var(--drift-direction)), -5px);
+  }
+}
+@keyframes fish-breathe {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+@keyframes eaten-sparkle {
+  0% {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  30% {
+    opacity: 1;
+    transform: scale(1.15);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-24px);
+  }
+}
+@supports (animation-timeline: view()) {
+  .habitat-depth {
+    animation: habitat-parallax linear both;
+    animation-timeline: view();
+    animation-range: entry 0% exit 100%;
+  }
+  @keyframes habitat-parallax {
+    from {
+      transform: translateY(25px);
+    }
+    to {
+      transform: translateY(-25px);
+    }
+  }
+}
+@media (hover: hover) {
+  .gaming-panel:hover .gaming-console {
+    transform: rotate(0deg) translateY(-3px);
+  }
+}
+@media (max-width: 1100px) {
+  .bookshelf {
+    padding-right: 27px;
+    gap: 13px;
+  }
+  .bookshelf-flower {
+    width: 53px;
+    right: 10px;
+  }
+  .gaming-panel {
+    padding-right: 96px;
+  }
+  .gaming-console {
+    width: 75px;
+    right: 12px;
+  }
+}
+@media (max-width: 850px) {
+  .bookshelf-flower {
+    top: 215px;
+    width: 48px;
+    right: 8px;
+  }
+  .book-cover-title {
+    padding: 2px;
+    inset-inline: 13px 5px;
+  }
+  .habitat-reef {
+    width: 170px;
+  }
+  .skills-grid {
+    margin-left: 0;
+    gap: 20px;
+  }
+  .gaming-panel {
+    padding-right: 74px;
+  }
+  .gaming-console {
+    width: 63px;
+    right: 8px;
+    top: 50px;
+  }
+}
+@media (max-width: 650px) {
+  .ocean-habitat {
+    height: 350px;
+  }
+  .habitat-reef {
+    width: 145px;
+    opacity: 0.5;
+  }
+  .reef-near {
+    left: -90px;
+  }
+  .reef-far {
+    right: -110px;
+  }
+  .habitat-1 .reef-near,
+  .habitat-3 .reef-near,
+  .habitat-5 .reef-near {
+    right: -90px;
+  }
+  .habitat-1 .reef-far,
+  .habitat-3 .reef-far,
+  .habitat-5 .reef-far {
+    left: -110px;
+  }
+  .habitat-shell {
+    left: 0;
+    width: 29px;
+    opacity: 0.45;
+  }
+  .rising-bubble {
+    width: 26px;
+    left: -5px;
+  }
+  .rising-bubble-1 {
+    width: 16px;
+    left: 3%;
+  }
+  .rising-bubble-2 {
+    left: auto;
+    right: -8px;
+    width: 34px;
+  }
+  .rising-bubble-3 {
+    left: auto;
+    right: 4%;
+    width: 18px;
+  }
+  .companion-route {
+    mask-image: linear-gradient(90deg, #0009 0 9%, #0002 25% 75%, #0009 91%);
+  }
+  .companion-fish {
+    width: 70px;
+  }
+  .companion-bubble {
+    left: 30px;
+    width: 17px;
+    top: 43px;
+  }
+  .companion-sparkle {
+    left: 30px;
+    top: 40px;
+  }
+  .habitat-sparkle {
+    width: 14px;
+    right: 1%;
+  }
+  .skills-section {
+    padding: 35px 0 45px;
+  }
+  .skills-intro {
+    gap: 12px;
+  }
+  .skills-intro h2 {
+    font-size: 35px;
+  }
+  .skills-intro > svg {
+    width: 35px;
+  }
+  .skills-grid {
+    grid-template-columns: 1fr;
+    gap: 22px;
+    margin-top: 26px;
+  }
+  .skill-group ul {
+    margin-top: 8px;
+  }
+  .bookshelf {
+    padding-right: 30px;
+    gap: 17px;
+  }
+  .bookshelf-flower {
+    top: 230px;
+    right: 10px;
+    width: 53px;
+  }
+  .book-cover-title {
+    inset-inline: 15px 5px;
+  }
+  .gaming-panel {
+    display: block;
+    padding-right: 105px;
+    min-height: 155px;
+  }
+  .gaming-console {
+    width: 85px;
+    right: 15px;
+    top: 30px;
+  }
+  .aquarium-link {
+    margin-top: 27px;
+  }
+  .poetry-journal {
+    width: 58px;
+    bottom: 17px;
+    right: 10px;
+  }
+  .verse-panel blockquote {
+    font-size: 25px;
+    margin-inline: 5px;
+  }
+  .verse-attribution,
+  .verse-source {
+    margin-inline: 25px;
+  }
+  .munch-arena {
+    height: 390px;
+  }
+  .game-garden {
+    width: 145px;
+    bottom: 0;
+  }
+  .garden-right {
+    width: 130px;
+  }
+  .aquarium-shell {
+    width: 30px;
+    left: 34%;
+  }
+  .game-start > img {
+    width: 175px;
+  }
+  .game-start p {
+    font-size: 25px;
+  }
+  .game-complete {
+    left: 4%;
+    right: 4%;
+  }
+  .game-bubble {
+    width: 68px;
+    height: 68px;
+  }
+  .bubble-face {
+    width: calc(var(--bubble-size) * 0.85);
+    height: calc(var(--bubble-size) * 0.85);
+  }
+  .footer-garden {
+    width: 175px;
+    bottom: 80px;
+  }
+}
+[data-motion="off"] .companion-encounter {
+  animation: none !important;
+  transform: translateX(3vw);
+}
+[data-motion="off"] .habitat-1 .companion-encounter,
+[data-motion="off"] .habitat-3 .companion-encounter {
+  transform: translateX(84vw);
+}
+[data-motion="off"] .companion-sparkle {
+  opacity: 0;
+}
+[data-motion="off"] .rising-bubble {
+  opacity: 0.5;
+}
+@media (prefers-reduced-motion: reduce) {
+  .underwater-environment *,
+  .aquarium-light,
+  .game-fish img,
+  .bubble-face,
+  .pixel-garden * {
+    animation: none !important;
+    transition: none !important;
+  }
+}

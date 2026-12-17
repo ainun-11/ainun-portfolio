@@ -1,0 +1,151 @@
+/* Moving surfaces carry the water; text and hit targets remain steady. */
+.site-header {
+  isolation: isolate;
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+.nav-water {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  overflow: hidden;
+  border: 1px solid #ffffff80;
+  border-radius: 40px 34px 42px 36px / 34px 40px 32px 42px;
+  background: linear-gradient(115deg, #f1f6ef60, #cce3e339 48%, #edf0e84a);
+  backdrop-filter: blur(18px) saturate(1.18);
+  -webkit-backdrop-filter: blur(18px) saturate(1.18);
+  box-shadow: inset 0 1px 1px #ffffffe0, inset 0 -2px 8px #a8cbcd45, 0 8px 28px #496b7c0b;
+  animation: water-edge 11s ease-in-out infinite alternate;
+}
+.nav-water::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 140px 65px at var(--water-x, 50%) var(--water-y, 50%), #ffffff85, transparent 85%);
+  opacity: .35;
+  transition: opacity 250ms ease;
+}
+.site-header:hover .nav-water::after { opacity: .9; }
+.nav-current {
+  position: absolute;
+  width: 80%;
+  height: 180%;
+  top: -90%;
+  left: -15%;
+  border-radius: 43% 57% 38% 62%;
+  border-bottom: 2px solid #ffffff7a;
+  background: linear-gradient(170deg, transparent 50%, #f9fff12b);
+  animation: nav-surface-flow 13s ease-in-out infinite alternate;
+}
+.nav-current-two {
+  left: 45%;
+  top: 15%;
+  width: 75%;
+  border-top: 1px solid #faffffb0;
+  border-bottom: 0;
+  background: linear-gradient(15deg, transparent 45%, #b5d1d329);
+  animation-duration: 17s;
+  animation-delay: -6s;
+  animation-direction: alternate-reverse;
+}
+.nav-water-glint {
+  position: absolute;
+  inset: -70% -30%;
+  background: linear-gradient(112deg, transparent 35%, #ffffff00 44%, #ffffff55 49%, transparent 55%);
+  animation: water-glint 12s ease-in-out infinite alternate;
+}
+.navigation a { position: relative; z-index: 1; }
+.navigation a::before {
+  content: "";
+  position: absolute;
+  inset: 2px -10px;
+  z-index: -1;
+  border-radius: 48% 52% 54% 46% / 55% 46% 54% 45%;
+  background: #f5fcf246;
+  box-shadow: inset 0 1px 0 #ffffff80;
+  opacity: 0;
+  transform: scale(.88);
+  transition: opacity 200ms ease, transform 250ms cubic-bezier(.22,1,.36,1);
+}
+.navigation a:hover::before, .navigation a:focus-visible::before { opacity: 1; transform: scale(1); }
+.navigation a:focus-visible::before { transition: none; }
+.nav-bubble > svg { animation: navigation-buoy 5s ease-in-out infinite alternate; }
+.site-header:focus-within .nav-bubble > svg { animation-play-state: paused; }
+
+/* Low-opacity ribbons of refracted light, separated by depth throughout the page. */
+.water-caustics { position: absolute; inset: -80px 0 -70px; overflow: hidden; opacity: .65; pointer-events: none; }
+.water-caustics span {
+  position: absolute;
+  width: 75%;
+  height: 70%;
+  left: -16%;
+  top: 5%;
+  border: 2px solid #fff9;
+  border-radius: 40% 60% 65% 35% / 54% 38% 62% 46%;
+  box-shadow: inset 0 3px 10px #ffffff20, 0 -2px 8px #fff2;
+  opacity: .22;
+  transform: rotate(-12deg);
+  animation: caustic-flow 17s ease-in-out infinite alternate;
+  animation-delay: var(--current-delay);
+}
+.water-caustics span:nth-child(2) { left: 35%; top: 25%; width: 85%; height: 55%; animation-duration: 23s; animation-direction: alternate-reverse; opacity: .16; }
+.water-caustics span:nth-child(3) { left: 12%; top: 45%; width: 60%; height: 60%; animation-duration: 19s; opacity: .12; }
+.water-light-surface { animation-duration: 17s; opacity: .43; }
+.water-light-depth { animation-duration: 21s; opacity: .24; }
+.rising-bubble { animation-duration: 18s; }
+.rising-bubble-1 { animation-duration: 23s; }
+.rising-bubble-2 { animation-duration: 26s; }
+.mascot-float { animation: buoyant-bubble 9s ease-in-out infinite; }
+.hero-art .orbit { animation: orbit-current 16s ease-in-out infinite alternate; }
+.hero-art .orbit-two { animation-duration: 21s; animation-direction: alternate-reverse; }
+.project-symbol { animation: submerged-object 8s ease-in-out infinite alternate; }
+.project-card:nth-child(2) .project-symbol { animation-delay: -3s; animation-duration: 10s; }
+.project-card:nth-child(3) .project-symbol { animation-delay: -5s; animation-duration: 11s; }
+.project-card:nth-child(4) .project-symbol { animation-delay: -2s; animation-duration: 9s; }
+.project-card:focus-within .project-symbol { animation-play-state: paused; }
+.hero-art[data-in-view="false"] *, .project-cover[data-in-view="false"] *, .ocean-site[data-sleeping="true"] * { animation-play-state: paused !important; }
+
+@keyframes water-edge {
+  from { border-radius: 40px 34px 42px 36px / 34px 40px 32px 42px; }
+  to { border-radius: 32px 44px 34px 42px / 42px 30px 42px 32px; }
+}
+@keyframes nav-surface-flow {
+  from { transform: translate(-5%, -8%) rotate(-4deg); }
+  to { transform: translate(18%, 10%) rotate(5deg); }
+}
+@keyframes water-glint {
+  from { transform: translateX(-22%) rotate(-4deg); opacity: .25; }
+  to { transform: translateX(24%) rotate(4deg); opacity: .6; }
+}
+@keyframes navigation-buoy { from { transform: translateY(-1px); } to { transform: translateY(2px); } }
+@keyframes caustic-flow {
+  from { transform: translate(-4%, -6%) rotate(-12deg) scale(1); border-radius: 40% 60% 65% 35% / 54% 38% 62% 46%; }
+  to { transform: translate(9%, 7%) rotate(-4deg) scale(1.08); border-radius: 57% 43% 40% 60% / 42% 60% 40% 58%; }
+}
+@keyframes buoyant-bubble {
+  0%, 100% { transform: translate(-4px, 5px) rotate(-1deg); }
+  50% { transform: translate(6px, -12px) rotate(1deg); }
+}
+@keyframes orbit-current {
+  from { transform: rotate(-18deg) scaleY(.86); }
+  to { transform: rotate(-6deg) scaleY(.93); }
+}
+@keyframes submerged-object {
+  from { transform: translate(-3px, 5px) rotate(-2deg); }
+  to { transform: translate(4px, -7px) rotate(2deg); }
+}
+@media (max-width: 760px) {
+  .nav-water { backdrop-filter: blur(14px) saturate(1.15); -webkit-backdrop-filter: blur(14px) saturate(1.15); }
+  .navigation { background: #e3eeeaf2; backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); box-shadow: inset 0 1px 0 #fff9, 0 12px 30px #496b7c12; }
+  .water-caustics span { width: 120%; }
+  .water-caustics { opacity: .42; }
+}
+@supports not (backdrop-filter: blur(1px)) { .nav-water { background: #e3eeeadb; } }
+[data-motion="off"] .nav-water *, [data-motion="off"] .water-caustics * { animation: none !important; }
+@media (prefers-reduced-motion: reduce) {
+  .nav-water, .nav-water *, .nav-bubble > svg, .water-caustics *, .project-symbol, .mascot-float, .hero-art .orbit { animation: none !important; transition: none !important; }
+}

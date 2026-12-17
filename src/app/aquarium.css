@@ -1,0 +1,593 @@
+/* Depth, creatures, and interactive aquarium extend the established editorial system. */
+.world-art {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.project-symbol {
+  width: clamp(120px, 15vw, 200px);
+  height: auto;
+  aspect-ratio: 1;
+}
+.project-symbol .world-art {
+  width: 100%;
+  height: auto;
+}
+.swim-territory {
+  position: relative;
+  pointer-events: none;
+  height: 250px;
+  width: 260px;
+}
+.free-swimmer {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 110px;
+  height: 110px;
+  transform: translate(-50%, -50%);
+}
+.fish-body {
+  transform: translateY(var(--fish-bob, 0px)) rotate(var(--fish-angle, 0deg));
+}
+.fish-body img {
+  display: block;
+  width: 100%;
+  height: auto;
+  transform: scaleX(var(--fish-facing, 1));
+}
+.fish-trail {
+  position: absolute;
+  right: -15px;
+  top: 60%;
+  display: flex;
+  gap: 9px;
+  pointer-events: none;
+}
+.fish-trail svg {
+  width: 8px;
+  opacity: 0.8;
+  animation: trail-drift 3s ease-out infinite;
+}
+.fish-trail svg:nth-child(2) {
+  width: 5px;
+  animation-delay: -1s;
+}
+.fish-trail svg:nth-child(3) {
+  width: 4px;
+  animation-delay: -2s;
+}
+@keyframes trail-drift {
+  from {
+    transform: translate(0, 0);
+    opacity: 0.8;
+  }
+  to {
+    transform: translate(15px, -25px);
+    opacity: 0;
+  }
+}
+.hero-free-fish {
+  position: absolute;
+  width: 100%;
+  height: 75%;
+  left: -8%;
+  bottom: -13%;
+  z-index: 3;
+}
+.hero-free-fish .free-swimmer {
+  width: 165px;
+  height: 165px;
+}
+.habitat-swimmer {
+  position: absolute;
+  height: 240px;
+  width: 210px;
+  top: 0;
+}
+.near-swimmer {
+  left: -72px;
+}
+.far-swimmer {
+  right: -75px;
+  top: 190px;
+  opacity: 0.8;
+  width: 180px;
+}
+.far-swimmer .free-swimmer {
+  width: 80px;
+  height: 80px;
+}
+.water-creature {
+  position: absolute;
+  right: 0;
+  top: 10px;
+  width: 95px;
+  opacity: 0.9;
+  animation: creature-float 11s ease-in-out infinite alternate;
+  animation-delay: var(--scene-delay);
+}
+.bed-creature {
+  position: absolute;
+  left: 0;
+  bottom: -20px;
+  width: 85px;
+  opacity: 0.85;
+  transform-origin: bottom center;
+  animation: kelp-sway 9s ease-in-out infinite alternate;
+}
+.habitat-1 .water-creature,
+.habitat-3 .water-creature,
+.habitat-5 .water-creature {
+  right: auto;
+  left: 0;
+  top: 260px;
+}
+.habitat-1 .bed-creature,
+.habitat-3 .bed-creature,
+.habitat-5 .bed-creature {
+  left: auto;
+  right: 0;
+}
+.fish-school {
+  position: absolute;
+  left: 5%;
+  top: -95px;
+  display: flex;
+  gap: 3px;
+  animation: school-drift 25s ease-in-out infinite alternate;
+}
+.fish-school img {
+  width: 42px;
+  height: 42px;
+  animation: creature-float 8s ease-in-out infinite alternate;
+}
+.fish-school img:nth-child(2) {
+  margin-top: 18px;
+  width: 32px;
+  height: 32px;
+}
+.rising-bubble-4 {
+  left: 20%;
+  width: 12px;
+  animation-duration: 35s;
+  opacity: 0.7;
+}
+.rising-bubble-5 {
+  left: auto;
+  right: 18%;
+  width: 18px;
+  animation-duration: 32s;
+  opacity: 0.8;
+}
+@keyframes creature-float {
+  from {
+    transform: translateY(-8px) rotate(-3deg);
+  }
+  to {
+    transform: translateY(12px) rotate(3deg);
+  }
+}
+@keyframes school-drift {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(160px);
+  }
+}
+.ocean-habitat[data-visible="false"] *,
+.underwater-environment[data-sleeping="true"] *,
+.swim-territory[data-active="false"] * {
+  animation-play-state: paused !important;
+}
+.status-pill i {
+  background: #8690a2;
+}
+.status-pill[data-active="true"] i,
+.current-role > span,
+.experience[data-active="true"] .experience-dot {
+  background: #4f8f70;
+  box-shadow: 0 0 0 3px #4f8f7018;
+}
+.experience:not([data-active="true"]) .experience-dot {
+  background: #8690a2;
+}
+.skills-section {
+  padding-block: 65px 90px;
+}
+.skills-intro h2 {
+  font-size: clamp(40px, 4vw, 60px);
+}
+.skills-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 34px 55px;
+  margin: 40px 0 0;
+}
+.skill-group h3 {
+  font-size: 15px;
+}
+.skill-group ul {
+  gap: 10px;
+}
+.skill-group li {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 12px 16px;
+  border: 1px solid #f4f0e9c9;
+  border-radius: 28px;
+  background: linear-gradient(135deg, #e0decd9a, #b5d1d375, #d8b3bc66);
+  font-size: 13px;
+  animation: skill-drift 8s ease-in-out infinite alternate;
+}
+.skill-group li:nth-child(even) {
+  animation-delay: -3s;
+}
+.skill-group li:nth-child(3n) {
+  animation-delay: -5s;
+}
+.skill-group li::before {
+  content: "";
+  position: absolute;
+  left: 14px;
+  top: 5px;
+  width: 11px;
+  height: 3px;
+  background: #fff9;
+  border-radius: 50%;
+}
+.skill-group img,
+.skill-group svg {
+  width: 23px;
+  height: 23px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+@keyframes skill-drift {
+  to {
+    transform: translateY(-3px);
+  }
+}
+.dive-crew {
+  margin-top: 85px;
+  text-align: center;
+}
+.dive-crew > h3 {
+  font-family: var(--font-serif), Georgia, serif;
+  font-size: clamp(32px, 4vw, 54px);
+}
+.dive-crew > p {
+  font-size: 14px;
+  margin: 13px auto 25px;
+  max-width: 560px;
+}
+.crew-swimmers {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 35px;
+  max-width: 1050px;
+  margin: 40px auto 0;
+}
+.crew-cat {
+  margin: 0;
+  position: relative;
+  padding-top: 20px;
+}
+.crew-cat > img,
+.crew-cat > button {
+  width: 100%;
+  max-width: 270px;
+  height: auto;
+  display: block;
+  margin: auto;
+  animation: cat-float 8s ease-in-out infinite alternate;
+  animation-delay: var(--cat-delay);
+}
+.crew-cat button {
+  border: 0;
+  background: none;
+  padding: 0;
+  cursor: pointer;
+}
+.crew-cat button img {
+  width: 100%;
+  height: auto;
+}
+.crew-cat figcaption {
+  font-family: var(--font-serif), Georgia, serif;
+  font-size: 29px;
+  margin-top: 20px;
+}
+.cat-bubbles {
+  position: absolute;
+  left: 4%;
+  top: 42%;
+  pointer-events: none;
+}
+.cat-bubbles svg {
+  width: 14px;
+  animation: trail-drift 5s ease-out infinite;
+}
+.cat-bubbles svg + svg {
+  width: 9px;
+  margin-left: 19px;
+  animation-delay: -2s;
+}
+.cat-note {
+  font-size: 13px;
+  max-width: 240px;
+  margin: 10px auto;
+  visibility: hidden;
+}
+.cat-note[data-open="true"],
+.crew-cat:hover .cat-note,
+.crew-cat:focus-within .cat-note {
+  visibility: visible;
+}
+@keyframes cat-float {
+  from {
+    transform: translateY(var(--cat-height)) rotate(-2deg);
+  }
+  to {
+    transform: translateY(calc(var(--cat-height) - 14px)) rotate(2deg);
+  }
+}
+.dive-crew[data-active="false"] * {
+  animation-play-state: paused !important;
+}
+.endless-arena {
+  height: 470px;
+  isolation: isolate;
+  overflow: hidden;
+}
+.endless-arena .game-start {
+  z-index: 5;
+}
+.aquarium-scores {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px 40px;
+  margin: 28px 0 20px;
+}
+.aquarium-scores div {
+  min-width: 80px;
+}
+.aquarium-scores dt {
+  font-size: 11px;
+}
+.aquarium-scores dd {
+  font-family: var(--font-serif), Georgia, serif;
+  font-size: 30px;
+  margin: 3px 0 0;
+  font-variant-numeric: tabular-nums;
+}
+.aquarium-fish {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  z-index: 2;
+}
+.aquarium-fish img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.aquarium-fish > div {
+  width: 100%;
+  height: 100%;
+}
+.endless-bubble {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  background: none;
+  padding: 0;
+  border: 0;
+  z-index: 3;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.endless-bubble:hover {
+  filter: brightness(1.08);
+}
+.endless-bubble[aria-pressed="true"] {
+  outline: 2px dashed #526073;
+  outline-offset: 5px;
+  border-radius: 50%;
+}
+.endless-bubble:disabled {
+  cursor: default;
+}
+.endless-bubble .pixel-art {
+  width: 100%;
+  height: 100%;
+}
+.bubble-value {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-size: 11px;
+  color: #343f52;
+  text-shadow: 0 1px #fff;
+}
+.pearl-bubble {
+  filter: drop-shadow(0 0 5px #fff7da);
+}
+.pearl-bubble .bubble-value {
+  font-weight: 700;
+}
+.aquarium-overlay {
+  position: absolute;
+  inset: 0;
+  background: #e0decdde;
+  z-index: 6;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+}
+.aquarium-overlay p {
+  font-family: var(--font-serif), Georgia, serif;
+  font-size: 32px;
+  text-align: center;
+}
+.aquarium-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-block: 18px;
+}
+.aquarium-controls .button {
+  border: 1px solid #343f5245;
+  min-height: 44px;
+}
+#game-instructions,
+.still-water-note {
+  font-size: 13px;
+  max-width: 800px;
+  margin-top: 12px;
+  line-height: 1.7;
+}
+.aquarium-burst {
+  position: absolute;
+  pointer-events: none;
+  z-index: 4;
+}
+.aquarium-burst i {
+  position: absolute;
+  display: block;
+  width: 6px;
+  height: 6px;
+  background: #fff5e0;
+}
+.aquarium-burst i:nth-child(even) {
+  background: #d8b3bc;
+}
+.endless-arena[data-phase="paused"] *,
+.endless-arena[data-phase="ended"] *,
+.endless-arena[data-active="false"] * {
+  animation-play-state: paused !important;
+}
+[data-motion="off"] .free-swimmer *,
+[data-motion="off"] .fish-school,
+[data-motion="off"] .fish-school *,
+[data-motion="off"] .water-creature,
+[data-motion="off"] .bed-creature,
+[data-motion="off"] .skill-group li,
+[data-motion="off"] .crew-cat *,
+[data-motion="off"] .aquarium-fish * {
+  animation: none !important;
+}
+@media (max-width: 1000px) {
+  .skills-grid {
+    gap: 30px;
+  }
+  .water-creature {
+    width: 70px;
+  }
+  .bed-creature {
+    width: 65px;
+  }
+  .near-swimmer {
+    left: -85px;
+  }
+  .far-swimmer {
+    right: -90px;
+  }
+}
+@media (max-width: 760px) {
+  .skills-grid {
+    grid-template-columns: 1fr;
+  }
+  .crew-swimmers {
+    gap: 8px;
+    margin-top: 25px;
+  }
+  .crew-cat figcaption {
+    font-size: 23px;
+  }
+  .dive-crew {
+    margin-top: 60px;
+  }
+  .dive-crew > p {
+    font-size: 13px;
+  }
+  .hero-free-fish {
+    bottom: -20%;
+  }
+  .hero-free-fish .free-swimmer {
+    width: 130px;
+    height: 130px;
+  }
+  .water-creature {
+    width: 48px;
+    right: -15px;
+  }
+  .bed-creature {
+    width: 50px;
+    left: -20px;
+  }
+  .habitat-1 .water-creature,
+  .habitat-3 .water-creature,
+  .habitat-5 .water-creature {
+    left: -15px;
+  }
+  .near-swimmer {
+    left: -115px;
+  }
+  .far-swimmer {
+    right: -115px;
+  }
+  .fish-school {
+    left: 0;
+    opacity: 0.8;
+  }
+  .fish-school img {
+    width: 30px;
+    height: 30px;
+  }
+  .endless-arena {
+    height: 430px;
+  }
+  .aquarium-scores {
+    gap: 15px 24px;
+  }
+  .aquarium-scores div {
+    min-width: 65px;
+  }
+  .aquarium-scores dd {
+    font-size: 26px;
+  }
+  .skill-group li {
+    padding: 11px 13px;
+  }
+  .munch-heading h2 {
+    font-size: 45px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .free-swimmer *,
+  .fish-school,
+  .fish-school *,
+  .water-creature,
+  .bed-creature,
+  .skill-group li,
+  .crew-cat *,
+  .aquarium-fish * {
+    animation: none !important;
+  }
+}
+
+.wordmark .brand-bubble,
+.nav-bubble {
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+}
+.skills-section[data-active="false"] li {
+  animation-play-state: paused !important;
+}
