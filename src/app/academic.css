@@ -6,11 +6,9 @@
 .hero-action { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 44px; padding: 9px 18px; border: 1px solid #343f5260; border-radius: 24px; background: #e0decd50; font-size: 13px; transition: background 180ms ease; }
 .hero-action:hover { background: #e0decdba; }
 .cv-download { display: inline-flex; justify-content: center; align-items: center; width: 44px; height: 44px; border-radius: 50%; }
-.research-identity { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 6vw, 90px); margin-top: 46px; align-items: start; }
+.research-identity { max-width: 1000px; margin-top: 46px; }
 .research-question { border-left: 2px solid #8690a280; padding-left: 26px; }
 .research-question > p:last-child { font-family: var(--font-serif), Georgia, serif; font-size: clamp(29px, 3vw, 43px); line-height: 1.18; margin-top: 18px; }
-.research-introduction h3 { font-family: var(--font-serif), Georgia, serif; font-size: 28px; line-height: 1.2; margin-bottom: 18px; max-width: 28ch; }
-.research-introduction > p { font-size: 14px; line-height: 1.85; max-width: 64ch; }
 .research-areas { list-style: none; padding: 0; margin: 50px 0 34px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 34px; }
 .research-areas li { position: relative; padding-top: 20px; border-top: 1px solid #343f5230; }
 .research-area-marker { display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; margin-bottom: 16px; border: 1px solid #8690a280; border-radius: 50%; background: #e0decd55; font-size: 10px; }
@@ -46,20 +44,18 @@
 .journey-timeline .journey-organization { margin-top: 5px; font-size: 13px; }
 .journey-timeline .journey-description { max-width: 57ch; margin-top: 10px; font-size: 13px; line-height: 1.8; }
 @media (max-width: 1000px) {
-  .research-identity { gap: 30px; }
   .research-areas { gap: 22px; }
   .research-areas h3 { font-size: 25px; }
   .research-entry { grid-template-columns: 155px minmax(0, 1fr); gap: 24px; }
 }
 @media (max-width: 760px) {
-  .research-identity, .research-areas, .research-directions, .about-section { grid-template-columns: 1fr; }
+  .research-areas, .research-directions, .about-section { grid-template-columns: 1fr; }
   .research-identity { margin-top: 32px; }
   .research-question { padding-left: 20px; }
   .research-areas { margin-top: 32px; gap: 24px; }
   .research-areas li { padding-left: 46px; }
   .research-area-marker { position: absolute; left: 0; top: 20px; }
   .research-areas h3 { font-size: 28px; }
-  .research-introduction h3 { max-width: none; }
   .research-experience { margin-top: 48px; }
   .research-entry { grid-template-columns: 1fr; gap: 12px; }
   .research-entry-meta > p + p { max-width: none; }

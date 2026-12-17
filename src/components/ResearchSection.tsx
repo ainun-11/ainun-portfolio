@@ -12,10 +12,6 @@ export function ResearchSection() {
           <p className="eyebrow">A question at the center</p>
           <p>{research.question}</p>
         </div>
-        <div className="research-introduction">
-          <h3>{research.area}</h3>
-          <p>{research.introduction}</p>
-        </div>
       </div>
       <ol className="research-areas" aria-label="Interconnected research interests">
         {research.areas.map((area, index) => (

@@ -11,7 +11,7 @@ All frequently updated content lives in `src/content/portfolio.ts`. Components s
 
 ## Research and experience
 
-`research` contains the central question, overarching area, three connected interests, and prospective directions. Responsible AI is explicitly an emerging interest. `interests` contains related interdisciplinary interests. The dedicated research experience subsection has been removed at the owner?s request. Research history remains in the compact journey and the unchanged public CV; do not add the unpublished manuscript title, venue, findings, novel mechanisms, research data, or thesis/platform download links.
+`research` contains the central question, three connected interests, and prospective directions. The separate research-area heading and introductory paragraph have been removed. Responsible AI is explicitly an emerging interest. `interests` contains related interdisciplinary interests. The dedicated research experience subsection has been removed at the owner?s request. Research history remains in the compact journey and the unchanged public CV; do not add the unpublished manuscript title, venue, findings, novel mechanisms, research data, or thesis/platform download links.
 
 The hero uses `personal.introduction`, `personal.background`, and `personal.motto`. `experience` drives the chronological journey, with two ongoing roles shown honestly as overlapping periods. Do not add scores, honors, or unsupported accomplishments. The browser title is the owner's name, without professional labels.
 

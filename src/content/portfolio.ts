@@ -83,9 +83,7 @@ export const interests = [
 ];
 
 export const research = {
-  area: "Human-Centered Privacy and Safety Under Constrained Autonomy",
   question: "How can interactive technologies preserve human agency, privacy, and safety when individuals lack the autonomy to use technology freely?",
-  introduction: "My research interests lie at the intersection of human-computer interaction and human-centered privacy and security. I am particularly interested in circumstances where conventional assumptions about technology use break down, including interpersonal surveillance, unequal power relationships, constrained consent, and restricted access to support.",
   areas: [
     { title: "Understanding situated risks", description: "Investigating how interpersonal relationships, surveillance, social structures, and unequal power relationships influence people's privacy, safety, and help-seeking needs." },
     { title: "Designing protective technologies", description: "Exploring discreet interaction design, plausible deniability, trauma-informed computing, and privacy-preserving technologies that accommodate constrained digital autonomy." },
