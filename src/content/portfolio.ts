@@ -165,7 +165,7 @@ export const projects: Project[] = [
     slug: "yummunity",
     title: "Yummunity",
     category: "Development",
-    description: "A full-stack blog platform.",
+    description: "Turn nearly 800 recipes into shopping lists with real pack sizes. Compare brands, share packs across meals, and see the cost per serving.",
     tools: ["Next.js", "NestJS", "Prisma"],
     github: "https://github.com/ainun-11/Yummunity-blog",
     featured: true,
