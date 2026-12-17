@@ -7,6 +7,7 @@ import "./editorial.css";
 import "./aquarium.css";
 import "./refinement.css";
 import "./fluid-water.css";
+import "./academic.css";
 
 const sans = localFont({
   src: "../../public/fonts/geist-latin.woff2",
@@ -22,8 +23,8 @@ const serif = localFont({
   variable: "--font-serif",
   display: "swap",
 });
-const title = `${personal.name} — ${personal.identity}`;
-const description = `${personal.name} — researcher, designer, and developer. Research interests, selected work, and a personal corner.`;
+const title = personal.name;
+const description = "Atika Hossain Ainun’s research interests in human-computer interaction, privacy, safety, and human agency under constrained autonomy, alongside selected design and development work and a personal corner.";
 export const metadata: Metadata = {
   title,
   description,
@@ -41,7 +42,7 @@ export const metadata: Metadata = {
     siteName: "Ainun — Beneath the Surface",
   },
   twitter: { card: "summary_large_image", title, description },
-  icons: { icon: "/icon.svg", apple: "/images/ainun-bubble.png" },
+  icons: { icon: "/images/ainun-bubble.png", apple: "/images/ainun-bubble.png" },
 };
 
 export default function RootLayout({

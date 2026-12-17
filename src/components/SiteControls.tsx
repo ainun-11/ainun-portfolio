@@ -10,7 +10,7 @@ const navigation = [
   ["home", "Home"],
   ["research", "Research"],
   ["projects", "Projects"],
-  ["about", "About"],
+  ["about", "Journey"],
   ["personal", "Personal Corner"],
   ["contact", "Contact"],
 ];

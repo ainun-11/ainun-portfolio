@@ -51,14 +51,14 @@ test("renders the portfolio without overflow, missing images, or runtime errors"
     page.getByRole("link", { name: "ORCID", exact: true }).first(),
   ).toHaveAttribute("href", "https://orcid.org/0009-0002-2614-6377");
   await expect(page.getByRole("link", { name: "CV", exact: true })).toHaveCount(
-    0,
+    2,
   );
   expect(errors).toEqual([]);
   const footerShell = await page.locator(".contact-shell").boundingBox();
   expect(footerShell?.width).toBeLessThanOrEqual(48);
 });
 
-test("four curated projects filter correctly without exposing research details", async ({ page }) => {
+test("three design and development projects filter separately from research", async ({ page }) => {
   await page.goto("/");
   await page.getByRole("button", { name: "Design", exact: true }).click();
   await expect(page.locator(".project-card")).toHaveCount(1);
@@ -69,15 +69,12 @@ test("four curated projects filter correctly without exposing research details",
   await page.getByRole("button", { name: "Development", exact: true }).click();
   await expect(page.locator(".project-card")).toHaveCount(2);
   await expect(page.locator(".project-card h3")).toHaveText(["Yummunity", "Scribbler"]);
-  await page.getByRole("button", { name: "Manuscripts", exact: true }).click();
-  await expect(page.locator(".project-card")).toHaveCount(1);
-  await expect(page.locator(".project-card")).toContainText("Under review");
-  await expect(page.locator(".project-card a")).toHaveCount(0);
+  await expect(page.getByRole("button", { name: "Manuscripts", exact: true })).toHaveCount(0);
   await page
     .getByRole("group", { name: "Filter projects" })
     .getByRole("button", { name: "All" })
     .click();
-  await expect(page.locator(".project-card")).toHaveCount(4);
+  await expect(page.locator(".project-card")).toHaveCount(3);
   await expect(page.locator(".research-details, .project-card details")).toHaveCount(0);
   await expect(page.locator("main")).not.toContainText(/TravelStay|Explore this research|Explore my research|Methodology/);
 });
@@ -203,8 +200,7 @@ test("public content is concise and preserves the personal corner", async ({
   await expect(
     page.getByRole("heading", { name: "Tools for making." }),
   ).toHaveCount(0);
-  await expect(page.locator(".hero-intro")).toContainText("BSc in Computer Science from BRAC University");
-  await expect(page.locator(".current-role a")).toHaveAttribute("href", "https://glosperstudio.com/");
+  await expect(page.locator(".hero-background")).toContainText("BSc in Computer Science from BRAC University");
   await expect(page.locator(".studio-link")).toHaveAttribute("href", "https://glosperstudio.com/");
   await expect(page.locator("main")).not.toContainText(
     /Cover to come|Book details to come|original placeholder|haven’t been added|A new adventure, soon/,

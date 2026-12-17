@@ -192,16 +192,15 @@ test("active green indicators, independent cats and unique project illustrations
 }) => {
   await page.goto("/");
   for (const selector of [
-    ".current-role > span",
-    '.status-pill[data-active="true"] i',
     '.experience[data-active="true"] .experience-dot',
   ])
     expect(
       await page
         .locator(selector)
+        .first()
         .evaluate((e) => getComputedStyle(e).backgroundColor),
     ).toBe("rgb(79, 143, 112)");
-  await expect(page.locator(".project-symbol .world-art")).toHaveCount(4);
+  await expect(page.locator(".project-symbol .world-art")).toHaveCount(3);
   await expect(page.locator(".mascot-float img")).toHaveAttribute(
     "src",
     /empty-bubble/,

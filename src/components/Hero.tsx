@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { ArrowDown, FileText } from "lucide-react";
+import { ArrowDown, Download, FileText } from "lucide-react";
 import { personal } from "@/content/portfolio";
 import { Bubble } from "./Ocean";
 import { SocialLinks } from "./SocialLinks";
@@ -23,23 +23,24 @@ export default function Hero() {
           <br />
           <em>{lastName}.</em>
         </h1>
-        <p className="hero-identity">{personal.identity}</p>
         <p className="hero-intro">{personal.introduction}</p>
-        <p className="current-role">
-          <span />
-          {personal.position} at <a href={personal.organizationUrl} target="_blank" rel="noopener noreferrer">{personal.organization}</a>
-        </p>
+        <p className="hero-background">{personal.background}</p>
         <SocialLinks />
-        {personal.profiles.cv && <div className="hero-actions">
+        <div className="hero-actions">
+          {personal.profiles.cv && <>
             <a
-              className="text-link"
+              className="hero-action"
               href={personal.profiles.cv}
               target="_blank"
               rel="noopener noreferrer"
             >
-              <FileText size={17} /> View my CV
+              <FileText size={17} aria-hidden="true" /> Curriculum Vitae
+              <span className="sr-only"> (PDF, opens in a new tab)</span>
             </a>
-        </div>}
+            <a className="cv-download" href={personal.profiles.cv} download aria-label="Download Curriculum Vitae (PDF)"><Download size={17} aria-hidden="true" /></a>
+          </>}
+          <a className="hero-action" href="#research">Research <ArrowDown size={17} aria-hidden="true" /></a>
+        </div>
       </div>
       <div className="hero-art">
         <div className="orbit orbit-one" />
@@ -63,7 +64,7 @@ export default function Hero() {
         <Bubble className="hero-bubble-one" />
         <Bubble className="hero-bubble-two" />
         <span className="hero-art-note">
-          A little curiosity goes a long way.
+          {personal.motto}
         </span>
       </div>
       <div className="hero-bottom">

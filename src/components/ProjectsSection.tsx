@@ -5,7 +5,7 @@ import { ArrowUpRight } from "lucide-react";
 import { projects, personal, type Project } from "@/content/portfolio";
 import { WorldArt, type WorldObject } from "./WorldArt";
 
-const categories = ["All", "Manuscripts", "Design", "Development"] as const;
+const categories = ["All", "Design", "Development"] as const;
 const objects: Record<Project["motif"], WorldObject> = {
   care: "shield", studio: "ledger", journal: "notebook", draw: "sketchbook", travel: "suitcase",
 };
@@ -48,7 +48,7 @@ export function ProjectsSection() {
     <section id="projects" className="projects-section section-wrap" aria-labelledby="projects-title">
       <div className="section-heading">
         <h2 id="projects-title">Selected <em>work.</em></h2>
-        <p>An amalgam of manuscripts, design, and development.</p>
+        <p>Selected projects in product design and development.</p>
       </div>
       <div className="project-filters" role="group" aria-label="Filter projects">
         {categories.map((item) => <button key={item} aria-pressed={category === item} onClick={() => setCategory(item)}>{item}{item === "All" && <span>{String(featured.length).padStart(2, "0")}</span>}</button>)}

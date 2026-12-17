@@ -1,0 +1,71 @@
+/* A quieter reading layer within the existing underwater world. */
+.hero-intro { margin-top: 26px; }
+.hero-art-note { font-family: var(--font-serif), Georgia, serif; font-style: italic; font-weight: 300; }
+.hero-background { max-width: 490px; margin-top: 16px; font-size: 14px; line-height: 1.8; }
+.hero-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+.hero-action { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 44px; padding: 9px 18px; border: 1px solid #343f5260; border-radius: 24px; background: #e0decd50; font-size: 13px; transition: background 180ms ease; }
+.hero-action:hover { background: #e0decdba; }
+.cv-download { display: inline-flex; justify-content: center; align-items: center; width: 44px; height: 44px; border-radius: 50%; }
+.research-identity { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 6vw, 90px); margin-top: 46px; align-items: start; }
+.research-question { border-left: 2px solid #8690a280; padding-left: 26px; }
+.research-question > p:last-child { font-family: var(--font-serif), Georgia, serif; font-size: clamp(29px, 3vw, 43px); line-height: 1.18; margin-top: 18px; }
+.research-introduction h3 { font-family: var(--font-serif), Georgia, serif; font-size: 28px; line-height: 1.2; margin-bottom: 18px; max-width: 28ch; }
+.research-introduction > p { font-size: 14px; line-height: 1.85; max-width: 64ch; }
+.research-areas { list-style: none; padding: 0; margin: 50px 0 34px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 34px; }
+.research-areas li { position: relative; padding-top: 20px; border-top: 1px solid #343f5230; }
+.research-area-marker { display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; margin-bottom: 16px; border: 1px solid #8690a280; border-radius: 50%; background: #e0decd55; font-size: 10px; }
+.research-areas h3 { font-family: var(--font-serif), Georgia, serif; font-size: 29px; line-height: 1.15; margin-bottom: 13px; }
+.research-areas p { font-size: 13px; line-height: 1.85; }
+.research-areas .research-emerging { font-size: 11px; font-weight: 550; margin-bottom: 8px; }
+.related-interests { padding-top: 22px; border-top: 1px solid #343f5220; }
+.research-section .interest-list { margin: 16px 0 0; padding: 0; list-style: none; }
+.research-experience { margin-top: 70px; }
+.research-subheading { margin-bottom: 28px; }
+.research-subheading h3, .research-directions h3 { font-family: var(--font-serif), Georgia, serif; font-size: clamp(31px, 3.4vw, 46px); line-height: 1.1; margin-top: 10px; }
+.research-entry { display: grid; grid-template-columns: minmax(160px, .7fr) 2fr; gap: 36px; padding-block: 28px; border-top: 1px solid #343f5230; }
+.research-entry-meta { font-size: 13px; }
+.research-entry-meta > p + p { margin-top: 6px; font-size: 12px; max-width: 26ch; }
+.research-entry-copy { max-width: 78ch; }
+.research-entry-copy h4 { font-family: var(--font-serif), Georgia, serif; font-size: 29px; line-height: 1.2; }
+.research-entry-copy > p { margin-top: 14px; font-size: 14px; line-height: 1.85; }
+.research-entry-copy .thesis-title { font-size: 12px; }
+.thesis-title span { font-weight: 550; }
+.research-entry-copy .research-status { font-size: 12px; padding-left: 14px; border-left: 2px solid #8690a2; }
+.research-directions { display: grid; grid-template-columns: 1fr 1.5fr; gap: 36px; align-items: start; padding: 30px; margin-top: 24px; border-radius: 4px 35px 4px 4px; background: #e0decd60; }
+.research-directions h3 { font-size: 30px; }
+.research-directions > p { font-size: 13px; line-height: 1.85; }
+.about-section { align-items: start; grid-template-columns: 1fr 1.2fr; padding-block: 64px; }
+.journey-heading h2 { font-size: clamp(43px, 4.7vw, 68px); margin-top: 18px; }
+.journey-heading > p:last-child { font-size: 13px; margin-top: 22px; max-width: 32ch; }
+.journey-timeline { list-style: none; margin: 0; padding: 0 0 0 20px; border-left: 1px solid #8690a280; }
+.about-section .experience { position: relative; padding: 0 0 30px 12px; }
+.about-section .experience:last-child { padding-bottom: 0; }
+.journey-timeline .experience-dot { top: 5px; left: -27px; border: 1px solid #6b778c; box-shadow: inset 2px 2px 0 #ffffff80; }
+.journey-timeline .experience-period { font-size: 12px; }
+.about-section .experience h3 { margin-top: 6px; font-size: 26px; line-height: 1.2; }
+.journey-timeline .journey-organization { margin-top: 5px; font-size: 13px; }
+.journey-timeline .journey-description { max-width: 57ch; margin-top: 10px; font-size: 13px; line-height: 1.8; }
+@media (max-width: 1000px) {
+  .research-identity { gap: 30px; }
+  .research-areas { gap: 22px; }
+  .research-areas h3 { font-size: 25px; }
+  .research-entry { grid-template-columns: 155px minmax(0, 1fr); gap: 24px; }
+}
+@media (max-width: 760px) {
+  .research-identity, .research-areas, .research-directions, .about-section { grid-template-columns: 1fr; }
+  .research-identity { margin-top: 32px; }
+  .research-question { padding-left: 20px; }
+  .research-areas { margin-top: 32px; gap: 24px; }
+  .research-areas li { padding-left: 46px; }
+  .research-area-marker { position: absolute; left: 0; top: 20px; }
+  .research-areas h3 { font-size: 28px; }
+  .research-introduction h3 { max-width: none; }
+  .research-experience { margin-top: 48px; }
+  .research-entry { grid-template-columns: 1fr; gap: 12px; }
+  .research-entry-meta > p + p { max-width: none; }
+  .research-directions { padding: 24px; gap: 18px; }
+  .about-section { gap: 34px; padding-block: 40px; }
+  .journey-heading h2 { font-size: 46px; }
+  .journey-heading > p:last-child { max-width: none; }
+}
+@media (prefers-reduced-motion: reduce) { .hero-action { transition: none; } }

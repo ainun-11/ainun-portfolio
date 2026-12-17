@@ -1,59 +1,24 @@
-import { ImageResponse } from "next/og";
+﻿import { ImageResponse } from "next/og";
+import { readFile } from "node:fs/promises";
+import { join } from "node:path";
 import { personal } from "@/content/portfolio";
-export const alt = `${personal.name} — ${personal.identity}. A personal universe beneath the surface.`;
+
+export const alt = `${personal.name}. ${personal.motto} Original pixel-art bubble and fish.`;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
-export default function OpenGraphImage() {
+
+export default async function OpenGraphImage() {
+  const art = await readFile(join(process.cwd(), "public/images/ainun-bubble.png"));
   return new ImageResponse(
-    <div
-      style={{
-        width: "100%",
-        height: "100%",
-        display: "flex",
-        flexDirection: "column",
-        justifyContent: "center",
-        padding: "80px",
-        color: "#343F52",
-        background: "linear-gradient(135deg, #E0DECD, #B5D1D3 55%, #D8B3BC)",
-        position: "relative",
-      }}
-    >
-      <div
-        style={{
-          display: "flex",
-          fontSize: 20,
-          letterSpacing: 5,
-          marginBottom: 40,
-        }}
-      >
-        BENEATH THE SURFACE
+    <div style={{ width: "100%", height: "100%", display: "flex", alignItems: "center", padding: "70px", color: "#343F52", background: "linear-gradient(135deg, #E0DECD, #B5D1D3 55%, #D8B3BC)" }}>
+      <div style={{ display: "flex", flexDirection: "column", width: 700 }}>
+        <div style={{ display: "flex", fontSize: 18, letterSpacing: 4, marginBottom: 36 }}>BENEATH THE SURFACE</div>
+        <div style={{ display: "flex", fontSize: 84, lineHeight: 1.05, fontFamily: "serif" }}>{personal.name}</div>
+        <div style={{ display: "flex", fontSize: 24, marginTop: 36, fontFamily: "serif", fontStyle: "italic" }}>{personal.motto}</div>
       </div>
-      <div
-        style={{
-          display: "flex",
-          fontSize: 84,
-          fontFamily: "serif",
-          maxWidth: 900,
-        }}
-      >
-        {personal.name}
-      </div>
-      <div style={{ display: "flex", fontSize: 28, marginTop: 32 }}>
-        {personal.identity}
-      </div>
-      <div
-        style={{
-          display: "flex",
-          position: "absolute",
-          right: 65,
-          bottom: 60,
-          width: 130,
-          height: 130,
-          border: "2px solid #ffffff",
-          borderRadius: "50%",
-          background: "linear-gradient(135deg, #ffffff55, #D8B3BC55)",
-        }}
-      />
+      {/* Satori renders the original artwork directly, without next/image. */}
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src={`data:image/png;base64,${art.toString("base64")}`} width={350} height={350} alt="" />
     </div>,
     size,
   );
