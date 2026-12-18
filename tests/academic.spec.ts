@@ -1,27 +1,11 @@
 import { test, expect } from "@playwright/test";
 import { readFile } from "node:fs/promises";
 
-test("public CV opens in a new tab and downloads the unchanged PDF", async ({ page, request }) => {
-  await page.goto("/");
-  const cv = page.getByRole("link", { name: "Curriculum Vitae (PDF, opens in a new tab)", exact: true });
-  await expect(cv).toHaveAttribute("href", "/Atika_Hossain_Ainun_CV.pdf");
-  await expect(cv).toHaveAttribute("target", "_blank");
-  await expect(cv).toHaveAttribute("rel", "noopener noreferrer");
+test("public CV remains available as the unchanged PDF", async ({ request }) => {
   const response = await request.get("/Atika_Hossain_Ainun_CV.pdf");
   expect(response.ok()).toBe(true);
   expect(response.headers()["content-type"]).toContain("application/pdf");
   expect(await response.body()).toEqual(await readFile("public/Atika_Hossain_Ainun_CV.pdf"));
-  const popupPromise = page.waitForEvent("popup");
-  await cv.click();
-  const popup = await popupPromise;
-  await expect(popup).toHaveURL(/Atika_Hossain_Ainun_CV\.pdf$/);
-  await popup.close();
-  const downloadPromise = page.waitForEvent("download");
-  await page.getByRole("link", { name: "Download Curriculum Vitae (PDF)", exact: true }).click();
-  const download = await downloadPromise;
-  expect(download.suggestedFilename()).toBe("Atika_Hossain_Ainun_CV.pdf");
-  const path = await download.path();
-  expect(await readFile(path!)).toEqual(await response.body());
 });
 
 test("research, prospective interests, metadata and overlapping journey stay distinct", async ({ page }) => {

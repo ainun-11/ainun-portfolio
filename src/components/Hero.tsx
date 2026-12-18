@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { ArrowDown, Download, FileText } from "lucide-react";
+import { ArrowDown } from "lucide-react";
 import { personal } from "@/content/portfolio";
 import { Bubble } from "./Ocean";
 import { SocialLinks } from "./SocialLinks";
@@ -27,18 +27,6 @@ export default function Hero() {
         <p className="hero-background">{personal.background}</p>
         <SocialLinks />
         <div className="hero-actions">
-          {personal.profiles.cv && <>
-            <a
-              className="hero-action"
-              href={personal.profiles.cv}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <FileText size={17} aria-hidden="true" /> Curriculum Vitae
-              <span className="sr-only"> (PDF, opens in a new tab)</span>
-            </a>
-            <a className="cv-download" href={personal.profiles.cv} download aria-label="Download Curriculum Vitae (PDF)"><Download size={17} aria-hidden="true" /></a>
-          </>}
           <a className="hero-action" href="#research">Research <ArrowDown size={17} aria-hidden="true" /></a>
         </div>
       </div>
