@@ -357,6 +357,7 @@ export function BubbleMunch() {
               width={1280}
               height={1280}
               sizes="180px"
+              style={{ width: size, height: size }}
             />
             <button className="button button-dark" onClick={start}>
               Start swimming
